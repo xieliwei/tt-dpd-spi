@@ -1,20 +1,24 @@
 ## How it works
 
-MicroDPD is a 3-tap memory polynomial (orders 1 and 3; the c5 registers read back and do not enter the polynomial) on a 3x2 gf180mcuD tile. One complex sample takes 8 clocks (II=8). The host presents I then Q on `ui_in[7:0]`, with `in_valid` high and `in_is_q` selecting the lane. The corrected sample comes back on `uo_out[7:0]` with `out_valid` / `out_is_q`.
+MicroDPD is a 3-tap memory polynomial (orders 1 and 3; the c5 registers read back and do not enter the polynomial) on a 3x2 gf180mcuD tile. The host presents I then Q on `ui_in[7:0]`, with `in_valid` high and `in_is_q` selecting the lane. The result comes back on `uo_out[7:0]` with `out_valid` / `out_is_q`.
 
-Coefficients, residual versus standalone, and the output shift are SPI registers. Nothing is hardcoded from a PA training run. Reset clears `dpd_en`, residual mode, the output shift, and every coefficient. With `dpd_en` clear, samples take the latency-matched pass-through path. The host turns the polynomial on by writing CTRL with bit 0 set. The bypass pin, held 0 in normal use, forces that same pass-through path.
+Initiation interval is not a register. A complex sample is accepted on the Q strobe (`in_valid` high and `in_is_q` high) when a compute slot is free. Legal Q-to-Q spacing is exactly 8 clocks, or 12 clocks or more. Spacing 7, 9, 10, and 11 is accepted by the RTL and then the shared issue OR mixes two operands. Spacing of 6 or less in a steady stream drops samples. There is no backpressure flag.
 
-Residual mode is the useful RF mode: the polynomial is the complex correction added to the sample. Standalone mode emits the polynomial output itself.
+Six idle clocks between Q and the next I is spacing 8 and is legal. Seven, eight, or nine idle clocks are spacing 9, 10, 11 and are illegal. Ten or more idle clocks are legal.
 
-The sign-off clock is 30 ns (33.333 MHz). Complex throughput is 33.333/8 = 4.167 Msps, which covers a 4.0 complex Msps radio slot. A 20 ns (50 MHz) constraint does not close on gf180mcuD at 3.3 V. Do not clock this block at 50 MHz or 66 MHz.
+Coefficients, residual versus standalone, and the output shift are SPI registers. Nothing is hardcoded from a PA training run. Reset clears `dpd_en`, residual mode, the output shift, and every coefficient, which leaves standalone mode. With `dpd_en` clear, samples take the latency-matched pass-through path. The host turns the polynomial on by writing CTRL with bit 0 set. The bypass pin, held 0 in normal use, forces that same pass-through path.
 
-The host must supply `clk` at or below 33.333 MHz and keep the SPI and sample pins synchronous to that clock. A new complex sample may start every 8 clocks: I, Q, then at least six idle clocks.
+Residual mode (CTRL bit 1 set) emits the shifted polynomial (`ysat`). Standalone mode (CTRL bit 1 clear) emits the sample plus the truncated polynomial (`sat8_16` of `st`). `models/mp_dpd_golden.py` agrees with the RTL on that split.
+
+The operating clock stays 30 ns / 33333333 Hz. At spacing 8 that is 4.167 complex Msps, which covers a 4.0 complex Msps radio slot. Any clock at or below this signed-off clock is legal. Slower clocks keep hold and add setup margin. The post-route STA that produced +2.474 ns setup used `src/signoff_30.sdc` (capture edge at 30.000 ns, required 33.063 ns, at `max_ss_125C_3v00`). `clock.rpt` fmax at that corner is 36.33 MHz (`period_min` 27.53 ns). That is the zero-slack number, not the operating clock. Do not clock this block at 36.33 MHz. 50 MHz is not claimed, and 66 MHz is not a target. `src/runs/signoff_3x2b/final/sdc` is still the 20 ns place-and-route constraint. That file is not the sign-off clock. The sign-off numbers are the STA that read `src/signoff_30.sdc`.
+
+The host must keep the SPI and sample pins synchronous to `clk`.
 
 Host ACLR of the runtime program, not a constant in the netlist: about +4.33 dB at PAC 0x1A with shift 3, and about +4.27 dB at PAC 0x1C with shift 2.
 
 ## How to test
 
-Drive the pin contract below. After reset, CTRL and the coefficient bytes read as 0. Program `c3_i[0]` (address 0x10) to 64, set CTRL to 0x01, and stream (I,Q) = (64,0). The sample out is (80,0). Write `c3_i[0]` back to 0 and the same sample returns (64,0).
+Drive the pin contract below. After reset, CTRL and the coefficient bytes read as 0. Program `c3_i[0]` (address 0x10) to 64, set CTRL to 0x01 (standalone, shift 0), and stream (I,Q) = (64,0) at Q-to-Q spacing 8, or at spacing 12 or more. The sample out is (80,0). Write `c3_i[0]` back to 0 and the same sample returns (64,0).
 
 SPI is mode 0, 16-bit frames `{rw, addr[6:0], data[7:0]}`, MSB first. `rw=1` writes. `rw=0` reads, and `uio[7]` is MISO while `spi_cs_n` is low.
 
@@ -38,7 +42,7 @@ The host is an FPGA or microcontroller that owns `clk`, the sample bus, and SPI.
 | uio[5] | in | spi_mosi |
 | uio[6] | out | out_valid |
 | uio[7] | out | out_is_q, or spi_miso while cs_n is low |
-| clk | in | CLOCK_PORT, 30 ns sign-off |
+| clk | in | operating clock 30 ns / 33333333 Hz; slower is legal |
 
 ## SPI map
 

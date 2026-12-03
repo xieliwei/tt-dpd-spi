@@ -181,7 +181,7 @@ async def test_mp_back_to_back_ii8(dut):
     golden.write_reg(0x00, 0x01)
 
     samples = [(rng.randint(-128, 127), rng.randint(-128, 127)) for _ in range(32)]
-    # I, Q, then 6 idles = 8 cycles between complex samples.
+    # I, Q, then exactly six idles: Q-to-Q spacing 8. Seven to nine idles are illegal.
     outs, i_cycles = await stream_samples(dut, samples, bypass_pin=0, gap_cycles=6, drain=32)
     expected = [golden.step(xi, xq, bypass_pin=False) for xi, xq in samples]
     assert outs == expected, f"II=8 mismatch, got {len(outs)} samples"
@@ -235,3 +235,52 @@ async def test_reset_defaults_and_c3_64(dut):
     expect0 = [golden.step(64, 0)]
     assert outs0 == expect0, f"c3=0 RTL {outs0} golden {expect0}"
     assert outs0 == [(64, 0)], outs0
+
+
+@cocotb.test()
+async def test_mp_residual_ii8_shift0_and_shift3(dut):
+    """Residual mode at Q-to-Q spacing 8, output shift 0 and shift 3.
+
+    Legal spacing is exactly 8, or 12 or more. Spacing 7, 9, 10, and 11 is
+    accepted by the RTL and the shared issue OR then mixes two operands.
+    Spacing of 6 or less drops samples in a steady stream. There is no
+    backpressure flag. This test does not expect those spacings to pass.
+    """
+    clock = Clock(dut.clk, 30, unit="ns")
+    cocotb.start_soon(clock.start())
+    await reset_dut(dut)
+
+    golden = _golden()
+    # Nonzero I and Q coefficients so neither lane is a silent (64, 0) case.
+    for addr, val in ((0x08, 8), (0x09, -12), (0x10, 64), (0x11, 24), (0x12, 16)):
+        await spi_transfer(dut, 1, addr, val & 0xFF)
+        golden.write_reg(addr, val)
+
+    samples = [
+        (64, 0),
+        (64, 32),
+        (20, -40),
+        (-50, 25),
+        (15, 15),
+        (-8, 90),
+        (100, -20),
+        (7, -3),
+    ]
+    assert any(xq != 0 for _, xq in samples)
+    assert any((xi, xq) != (64, 0) for xi, xq in samples)
+
+    async def run_spacing8(ctrl: int, label: str):
+        await spi_transfer(dut, 1, 0x00, ctrl)
+        golden.write_reg(0x00, ctrl)
+        outs, i_cycles = await stream_samples(dut, samples, gap_cycles=6, drain=40)
+        expected = [golden.step(xi, xq) for xi, xq in samples]
+        assert outs == expected, f"{label} RTL {outs} golden {expected}"
+        assert any(ei != 0 for ei, _ in expected), label
+        assert any(eq != 0 for _, eq in expected), label
+        gaps = [b - a for a, b in zip(i_cycles, i_cycles[1:])]
+        assert gaps and all(g == 8 for g in gaps), f"{label} I spacing {gaps}"
+
+    # CTRL 0x03: dpd_en, residual, shift 0. gap_cycles=6 is Q-to-Q spacing 8.
+    await run_spacing8(0x03, "residual shift 0")
+    # 0x37 flushes the delay line and selects residual shift 3.
+    await run_spacing8(0x37, "residual shift 3")

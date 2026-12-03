@@ -4,11 +4,13 @@ The Verilog is the source synthesized for `option_6tile_p`, plus one Verilator `
 
 ## Clock
 
-Sign-off clock is **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `info.yaml` `clock_hz` 33333333). That is 33.333 MHz. II=8, so the complex sample rate is **4.167 Msps**, above the 4.0 complex Msps radio slot.
+Sign-off clock is **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `info.yaml` `clock_hz` 33333333). The operating clock stays 30 ns / 33333333 Hz. At Q-to-Q spacing 8 the complex sample rate is **4.167 Msps**, above the 4.0 complex Msps radio slot.
 
-Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive. The nine-corner numbers below are the post-route STA that read `signoff_30.sdc`, not a 20 ns extrapolation. 50 MHz does not close on this block and is not claimed. 66 MHz is not a target.
+Any clock at or below this signed-off clock is legal. Slower clocks keep hold and add setup margin. The post-route STA that produced +2.474 ns setup used `src/signoff_30.sdc`. On the worst setup path at `max_ss_125C_3v00` the capture edge is 30.000 ns and the data required time is 33.063 ns (`55-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt`, slack 2.473932 ns). `clock.rpt` in that corner reports `period_min` 27.53 ns and fmax 36.33 MHz. That fmax is the zero-slack number. Do not tell the host to run at 36.33 MHz. 50 MHz is not claimed. 66 MHz is not a target.
 
-The host must clock `clk` at or below 33.333 MHz and keep SPI and the sample bus synchronous to that clock. A new complex sample may start every 8 clocks.
+Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive. `src/runs/signoff_3x2b/final/sdc/tt_um_xieliwei_microdpd.sdc` is still that 20 ns constraint (`create_clock` period 20.0000). Do not present that file as the sign-off clock. The nine-corner numbers below are the STA that read `signoff_30.sdc`, not a reading of `final/sdc` and not a 20 ns extrapolation.
+
+Initiation interval is not a register. A complex sample is accepted on the Q strobe. Legal Q-to-Q spacing is exactly 8 clocks, or 12 clocks or more. Spacing 7, 9, 10, and 11 is accepted by the RTL and then the shared issue OR mixes two operands. Spacing of 6 or less in a steady stream drops samples. There is no backpressure flag. Six idle clocks between Q and the next I is spacing 8 and is legal. Seven, eight, or nine idle clocks are spacing 9, 10, 11 and are illegal. Ten or more idle clocks are legal. The host keeps SPI and the sample bus synchronous to `clk`.
 
 ## Nine corners
 
@@ -26,9 +28,11 @@ Library `gf180mcu_fd_sc_mcu7t5v0`, 3.3 V. Setup and hold worst slack in nanoseco
 | max_ss_125C_3v00 | 2.141 | 2.474 |
 | max_ff_n40C_3v60 | 0.417 | 18.570 |
 
-Worst setup is +2.474 ns at `max_ss_125C_3v00`. Worst hold is +0.410 ns at `min_ff_n40C_3v60`.
+Worst setup is +2.474 ns at `max_ss_125C_3v00`. Worst hold is +0.410 ns at `min_ff_n40C_3v60`. Setup and hold violation counts are 0 at every corner above. Those checks are clean at the 30 ns sign-off clock.
 
-Slow-corner max-slew checks still report violations (2208 at `max_ss`). They are not part of this bar.
+## Residual timing risk
+
+Max-slew, max-capacitance, and max-fanout are not clean, and no new place-and-route was run to chase them. At `max_ss_125C_3v00`, `checks.rpt` reports 2208 max-slew violations, 57 max-fanout violations, and 3 max-cap violations. The worst data slew is 10.998 ns on `_09995_/D` against the 3 ns limit. That slew is outside the liberty table. Setup and hold are clean at 30 ns. Slew is the remaining hot-corner risk.
 
 ## Physical
 
@@ -36,15 +40,15 @@ On `signoff_3x2b`: routing DRC 0 (`route__drc_errors`), Magic DRC 0 (`magic__drc
 
 ## Logic
 
-Cocotb versus `models/mp_dpd_golden.py` (M=3, no fifth-order term, `FRAC_BITS=2`): 3/3 on the RTL and 3/3 gate-level on `final/nl/tt_um_xieliwei_microdpd.nl.v` through `make GATES=yes` with the PDK primitives and cell models and `-DFUNCTIONAL`. Reset CTRL and the coefficient bytes read 0. With DPD enabled, `c3_i[0]=64` maps (64,0) to (80,0), and `c3_i[0]=0` returns (64,0).
+Cocotb versus `models/mp_dpd_golden.py` (M=3, no fifth-order term, `FRAC_BITS=2`): 4/4 PASS on the RTL and 4/4 PASS gate-level. `make GATES=yes` simulates `test/gate_level_netlist.v`, the same netlist as `src/runs/signoff_3x2b/final/nl/tt_um_xieliwei_microdpd.nl.v`, with the PDK primitives, cell models, and `-DFUNCTIONAL`. The suite keeps the spacing-16 tests and the spacing-8 standalone test. It also checks residual mode at Q-to-Q spacing 8 for output shift 0 and shift 3, bit-exact on both I and Q, on samples other than `(64,0)`. Reset CTRL and the coefficient bytes read 0. With DPD enabled in standalone mode, `c3_i[0]=64` maps (64,0) to (80,0), and `c3_i[0]=0` returns (64,0).
 
 Yosys `sat -prove-asserts` on the committed RTL, all `SUCCESS` (no model found): bypass (`formal/prove_byp_s12.ys`), saturation of (127,127) (`formal/prove_sat_s12.ys`), and two SPI coefficient sets (`formal/prove_two_s12.ys`). The cycle counters reach the asserts, so the proofs are not vacuous.
 
-Equivalence did not fully close. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` (`formal/dffq_reg.v`). The equiv log has no `1'x` pairing. `equiv_status` reports 31 proven and 22 unproven `$equiv` cells. The unproven gate sides are flop Q pins such as `\_09779_.Q_gate` for `reg_dpd_en`, not `1'x`. The same netlist with the UDP functional flop (Q not a reg) proves 52 and leaves one unproven pair, `u_dpd.rst_ff_gold` against `1'x` (`results/formal/equiv_udp` was not kept; the line is the same failure as the earlier `option_6tile_p` check). Replacing only that flop makes `rst_ff` a real Q and proves it, and then 15 other signals that the UDP run had paired with `1'x` stay unproven (`results/formal/equiv_rstff.log`). Gate-level cocotb on the unmodified netlist is bit-exact, so this is a Yosys equiv gap on the reset-mux versus `$sdff` encoding, not a stimulus mismatch.
+Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` (`formal/dffq_reg.v`). `equiv_simple` alone, saved in `results/formal/equiv_signoff.log`, reports 2 proved and 51 unproved `$equiv` cells. The unproved gate sides are flop Q pins such as `\_09779_.Q_gate` for `reg_dpd_en`, not `1'x`. One `equiv_induct` (default `-seq 4`) on that same real-Q script proved 15 more of those cells. `equiv_status` in `results/formal/equiv_induct.log` then reports 17 proved and 36 unproved. That run did not close. `results/formal/equiv_rstff.log` is a separate reset-flop experiment and still ends at 38 proved and 15 unproved. Gate-level cocotb on the unmodified netlist is the functional evidence.
 
 ## What the host programs
 
-Residual mode is the useful RF mode. Coefficients, residual versus standalone, and the output shift are SPI registers. Reset clears `dpd_en`, so samples take the latency-matched pass-through path until the host sets CTRL bit 0. The bypass pin is held 0 in normal use.
+Residual mode emits the shifted polynomial (`ysat`). Standalone mode emits the sample plus the truncated polynomial (`sat8_16` of `st`). The golden agrees with the RTL. Coefficients, residual versus standalone, and the output shift are SPI registers. Reset clears `dpd_en` and leaves standalone mode, so samples take the latency-matched pass-through path until the host sets CTRL bit 0. The bypass pin is held 0 in normal use. The sample contract (Q-to-Q of exactly 8, or 12 or more) is in the clock section and in `docs/info.md`.
 
 Host ACLR of a programmed set, not a constant in the netlist and not the older +8 to +10 dB writeup: about +4.33 dB at PAC 0x1A with shift 3, and about +4.27 dB at PAC 0x1C with shift 2.
 
