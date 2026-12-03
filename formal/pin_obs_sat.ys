@@ -1,0 +1,22 @@
+# Length-0 check: does an internal mismatch reach uo_out or uio_out?
+# lo2_obs is 1 only when lo2[0] differs and a pin differs.
+# ns_obs is 1 only when ns_y5 differs and a pin differs.
+read_rtlil results/formal/pin_obs_miter_chk.il
+hierarchy -top equiv
+# Length 0 is combinational. Leftover flops are power-on 0.
+# Cut Q ports stay driven by their inputs. No net is left 1'x.
+delete t:$dff t:$dffe t:$adff t:$adffe t:$sdff t:$sdffe t:$aldff t:$aldffe
+setattr -set keep 1 w:\lo2_obs w:\ns_obs w:\lo2_diff w:\ns_diff w:\pin_diff w:\uo_out_gold w:\uo_out_gate w:\uio_out_gold w:\uio_out_gate
+setundef -zero -undriven
+
+log PIN_OBS_LO2_PROVE
+sat -timeout 500 -show-inputs -show \u_dpd.lo2_gold -show \u_dpd.lo2_gate -show \uo_out_gold -show \uo_out_gate -show \uio_out_gold -show \uio_out_gate -show \lo2_diff -show \pin_diff -prove \lo2_obs 1'b0
+
+log PIN_OBS_NS_PROVE
+sat -timeout 500 -show-inputs -show \ns_y5_gold -show \ns_y5_gate -show \uo_out_gold -show \uo_out_gate -show \uio_out_gold -show \uio_out_gate -show \ns_diff -show \pin_diff -prove \ns_obs 1'b0
+
+log PIN_OBS_LO2_WITNESS
+sat -timeout 200 -show-inputs -show \u_dpd.lo2_gold -show \u_dpd.lo2_gate -show \uo_out_gold -show \uo_out_gate -show \uio_out_gold -show \uio_out_gate -show \lo2_diff -show \pin_diff -set \lo2_diff 1
+
+log PIN_OBS_NS_WITNESS
+sat -timeout 200 -show-inputs -show \ns_y5_gold -show \ns_y5_gate -show \uo_out_gold -show \uo_out_gate -show \uio_out_gold -show \uio_out_gate -show \ns_diff -show \pin_diff -set \ns_diff 1

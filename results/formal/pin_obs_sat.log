@@ -1,0 +1,1445 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `formal/pin_obs_sat.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: results/formal/pin_obs_miter_chk.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+2.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removed 0 unused modules.
+
+3. Executing SETUNDEF pass (replace undef values with defined constants).
+PIN_OBS_LO2_PROVE
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 50697 cells to SAT database.
+Import proof-constraint: \lo2_obs = 1'0
+Final proof equation: \lo2_obs = 1'0
+Import show expression: \u_dpd.lo2_gold
+Import show expression: \u_dpd.lo2_gate
+Import show expression: \uo_out_gold
+Import show expression: \uo_out_gate
+Import show expression: \uio_out_gold
+Import show expression: \uio_out_gate
+Import show expression: \lo2_diff
+Import show expression: \pin_diff
+Import show expression: \uio_in
+Import show expression: \ui_in
+Import show expression: \u_dpd.y_x
+Import show expression: \u_dpd.y_vq
+Import show expression: \u_dpd.y_vi
+Import show expression: \u_dpd.y_sh
+Import show expression: \u_dpd.y_res
+Import show expression: \u_dpd.y_by
+Import show expression: \u_dpd.xq2
+Import show expression: \u_dpd.xq11_r
+Import show expression: \u_dpd.xq10_r
+Import show expression: \u_dpd.xq1
+Import show expression: \u_dpd.xq0
+Import show expression: \u_dpd.xi_hold
+Import show expression: \u_dpd.xi2
+Import show expression: \u_dpd.xi11_r
+Import show expression: \u_dpd.xi10_r
+Import show expression: \u_dpd.xi1
+Import show expression: \u_dpd.xi0
+Import show expression: \u_dpd.x2_hold
+Import show expression: \u_dpd.t20
+Import show expression: \u_dpd.t10
+Import show expression: \u_dpd.t00
+Import show expression: \u_dpd.st_p
+Import show expression: \u_dpd.st7
+Import show expression: \u_dpd.st6
+Import show expression: \u_dpd.st5
+Import show expression: \u_dpd.st16_a
+Import show expression: \u_dpd.st13
+Import show expression: \u_dpd.st11
+Import show expression: \u_dpd.st10
+Import show expression: \u_dpd.st1
+Import show expression: \u_dpd.spi_shift_out
+Import show expression: \u_dpd.spi_rw
+Import show expression: \u_dpd.spi_bit_cnt
+Import show expression: \u_dpd.slice_r
+Import show expression: \u_dpd.sh2
+Import show expression: \u_dpd.sh17_r
+Import show expression: \u_dpd.sh16_r
+Import show expression: \u_dpd.sh1
+Import show expression: \u_dpd.sh0
+Import show expression: \u_dpd.sg2_r
+Import show expression: \u_dpd.sg1_r
+Import show expression: \u_dpd.sg0_r
+Import show expression: \u_dpd.sel_r
+Import show expression: \u_dpd.sclk_sync
+Import show expression: \u_dpd.rst_s
+Import show expression: \u_dpd.rst_ff
+Import show expression: \u_dpd.rs2
+Import show expression: \u_dpd.rs1
+Import show expression: \u_dpd.rs0
+Import show expression: \u_dpd.res17_r
+Import show expression: \u_dpd.res16_r
+Import show expression: \u_dpd.reg_residual_mode
+Import show expression: \u_dpd.reg_out_shift
+Import show expression: \u_dpd.reg_dpd_en
+Import show expression: \u_dpd.r2reg
+Import show expression: \u_dpd.q2_m2d
+Import show expression: \u_dpd.q2_hold
+Import show expression: \u_dpd.prod2
+Import show expression: \u_dpd.prod1
+Import show expression: \u_dpd.prod0
+Import show expression: \u_dpd.pend_q
+Import show expression: \u_dpd.pend
+Import show expression: \u_dpd.p2a
+Import show expression: \u_dpd.p1a
+Import show expression: \u_dpd.p0a
+Import show expression: \u_dpd.out_valid_r
+Import show expression: \u_dpd.out_is_q_r
+Import show expression: \u_dpd.opa_q
+Import show expression: \u_dpd.opa_i
+Import show expression: \u_dpd.lo2_r
+Import show expression: \u_dpd.lo1_r
+Import show expression: \u_dpd.lo0_r
+Import show expression: \u_dpd.hold_r
+Import show expression: \u_dpd.h42_r
+Import show expression: \u_dpd.h41_r
+Import show expression: \u_dpd.h40_r
+Import show expression: \u_dpd.g2q
+Import show expression: \u_dpd.g2i
+Import show expression: \u_dpd.g1i
+Import show expression: \u_dpd.g0q
+Import show expression: \u_dpd.g0i
+Import show expression: \u_dpd.flush_pulse
+Import show expression: \u_dpd.do_i
+Import show expression: \u_dpd.do_aq
+Import show expression: \u_dpd.do_ai
+Import show expression: \u_dpd.dlr1
+Import show expression: \u_dpd.dlr0
+Import show expression: \u_dpd.dlq1
+Import show expression: \u_dpd.dlq0
+Import show expression: \u_dpd.dli1
+Import show expression: \u_dpd.dli0
+Import show expression: \u_dpd.cs_n_sync
+Import show expression: \u_dpd.cin_i
+Import show expression: \u_dpd.cap9
+Import show expression: \u_dpd.cap4
+Import show expression: \u_dpd.c5_q2
+Import show expression: \u_dpd.c5_q1
+Import show expression: \u_dpd.c5_q0
+Import show expression: \u_dpd.c5_i2
+Import show expression: \u_dpd.c5_i1
+Import show expression: \u_dpd.c5_i0
+Import show expression: \u_dpd.c3_q2
+Import show expression: \u_dpd.c3_q1
+Import show expression: \u_dpd.c3_q0
+Import show expression: \u_dpd.c3_i2
+Import show expression: \u_dpd.c3_i1
+Import show expression: \u_dpd.c3_i0
+Import show expression: \u_dpd.c2_r
+Import show expression: \u_dpd.c1_r
+Import show expression: \u_dpd.c1_q2
+Import show expression: \u_dpd.c1_q1
+Import show expression: \u_dpd.c1_q0
+Import show expression: \u_dpd.c1_i2
+Import show expression: \u_dpd.c1_i1
+Import show expression: \u_dpd.c1_i0
+Import show expression: \u_dpd.c0_r
+Import show expression: \u_dpd.by2
+Import show expression: \u_dpd.by1
+Import show expression: \u_dpd.by0
+Import show expression: \u_dpd.br2
+Import show expression: \u_dpd.br1
+Import show expression: \u_dpd.br0
+Import show expression: \u_dpd.ar2
+Import show expression: \u_dpd.ar1
+Import show expression: \u_dpd.ar0
+Import show expression: \u_dpd.acc_q
+Import show expression: \u_dpd.acc_i
+Import show expression: \u_dpd.a2
+Import show expression: \u_dpd.a1
+Import show expression: \u_dpd.a0
+Import show expression: \rst_n
+Import show expression: \ov_yrnd9
+Import show expression: \ov_yrnd8
+Import show expression: \ov_yrnd7
+Import show expression: \ov_yrnd6
+Import show expression: \ov_yrnd5
+Import show expression: \ov_yrnd23
+Import show expression: \ov_yrnd22
+Import show expression: \ov_yrnd21
+Import show expression: \ov_yrnd20
+Import show expression: \ov_yrnd19
+Import show expression: \ov_yrnd18
+Import show expression: \ov_yrnd17
+Import show expression: \ov_yrnd16
+Import show expression: \ov_yrnd15
+Import show expression: \ov_yrnd14
+Import show expression: \ov_yrnd13
+Import show expression: \ov_yrnd12
+Import show expression: \ov_yrnd11
+Import show expression: \ov_yrnd10
+Import show expression: \ov_t21
+Import show expression: \ov_t11
+Import show expression: \ov_t01
+Import show expression: \ov_spi_shift_in
+Import show expression: \ov_opb_q
+Import show expression: \ov_opb_i
+Import show expression: \ena
+Import show expression: \clk
+
+Solving problem with 133902 variables and 348209 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name                           Dec       Hex                         Bin
+  ----------------------------- ----------- --------- ---------------------------
+  \clk                                    0         0                           0
+  \ena                                    0         0                           0
+  \lo2_diff                               1         1                           1
+  \ov_opb_i                               0         0        00000000000000000000
+  \ov_opb_q                               0         0        00000000000000000000
+  \ov_spi_shift_in                        0         0                     0000000
+  \ov_t01                              2046       7fe                 11111111110
+  \ov_t11                              2022       7e6                 11111100110
+  \ov_t21                              1976       7b8                 11110111000
+  \ov_yrnd10                              0         0                           0
+  \ov_yrnd11                              0         0                           0
+  \ov_yrnd12                              0         0                           0
+  \ov_yrnd13                              0         0                           0
+  \ov_yrnd14                              0         0                           0
+  \ov_yrnd15                              0         0                           0
+  \ov_yrnd16                              0         0                           0
+  \ov_yrnd17                              0         0                           0
+  \ov_yrnd18                              0         0                           0
+  \ov_yrnd19                              0         0                           0
+  \ov_yrnd20                              0         0                           0
+  \ov_yrnd21                              0         0                           0
+  \ov_yrnd22                              0         0                           0
+  \ov_yrnd23                              0         0                           0
+  \ov_yrnd5                               0         0                           0
+  \ov_yrnd6                               0         0                           0
+  \ov_yrnd7                               0         0                           0
+  \ov_yrnd8                               0         0                           0
+  \ov_yrnd9                               0         0                           0
+  \pin_diff                               1         1                           1
+  \rst_n                                  0         0                           0
+  \u_dpd.a0                               0         0                           0
+  \u_dpd.a1                               0         0                           0
+  \u_dpd.a2                               0         0                           0
+  \u_dpd.acc_i                            0         0    000000000000000000000000
+  \u_dpd.acc_q                            0         0    000000000000000000000000
+  \u_dpd.ar0                              0         0                    00000000
+  \u_dpd.ar1                              0         0                    00000000
+  \u_dpd.ar2                              0         0                    00000000
+  \u_dpd.br0                              0         0                000000000000
+  \u_dpd.br1                              0         0                000000000000
+  \u_dpd.br2                              0         0                000000000000
+  \u_dpd.by0                              0         0                           0
+  \u_dpd.by1                              0         0                           0
+  \u_dpd.by2                              0         0                           0
+  \u_dpd.c0_r                             0         0                    00000000
+  \u_dpd.c1_i0                            0         0                    00000000
+  \u_dpd.c1_i1                            0         0                    00000000
+  \u_dpd.c1_i2                            0         0                    00000000
+  \u_dpd.c1_q0                            0         0                    00000000
+  \u_dpd.c1_q1                            0         0                    00000000
+  \u_dpd.c1_q2                            0         0                    00000000
+  \u_dpd.c1_r                           236        ec                    11101100
+  \u_dpd.c2_r                             0         0                    00000000
+  \u_dpd.c3_i0                            0         0                    00000000
+  \u_dpd.c3_i1                            0         0                    00000000
+  \u_dpd.c3_i2                            0         0                    00000000
+  \u_dpd.c3_q0                            0         0                    00000000
+  \u_dpd.c3_q1                            0         0                    00000000
+  \u_dpd.c3_q2                            0         0                    00000000
+  \u_dpd.c5_i0                            0         0                    00000000
+  \u_dpd.c5_i1                            0         0                    00000000
+  \u_dpd.c5_i2                            0         0                    00000000
+  \u_dpd.c5_q0                            0         0                    00000000
+  \u_dpd.c5_q1                            0         0                    00000000
+  \u_dpd.c5_q2                            0         0                    00000000
+  \u_dpd.cap4                             0         0                           0
+  \u_dpd.cap9                             0         0                           0
+  \u_dpd.cin_i                            0         0                           0
+  \u_dpd.cs_n_sync                        2         2                          10
+  \u_dpd.dli0                             0         0                    00000000
+  \u_dpd.dli1                             0         0                    00000000
+  \u_dpd.dlq0                             0         0                    00000000
+  \u_dpd.dlq1                             0         0                    00000000
+  \u_dpd.dlr0                             0         0                    00000000
+  \u_dpd.dlr1                             0         0                    00000000
+  \u_dpd.do_ai                            0         0                           0
+  \u_dpd.do_aq                            0         0                           0
+  \u_dpd.do_i                             0         0                           0
+  \u_dpd.flush_pulse                      0         0                           0
+  \u_dpd.g0i                              0         0                000000000000
+  \u_dpd.g0q                              0         0                000000000000
+  \u_dpd.g1i                              0         0                000000000000
+  \u_dpd.g2i                              0         0                000000000000
+  \u_dpd.g2q                              0         0                000000000000
+  \u_dpd.h40_r                            0         0                        0000
+  \u_dpd.h41_r                            0         0                        0000
+  \u_dpd.h42_r                            0         0                        0000
+  \u_dpd.hold_r                           0         0                    00000000
+  \u_dpd.lo0_r                            0         0               0000000000000
+  \u_dpd.lo1_r                            0         0               0000000000000
+  \u_dpd.lo2_gate                         0         0               0000000000000
+  \u_dpd.lo2_gold                         1         1               0000000000001
+  \u_dpd.lo2_r                            0         0               0000000000000
+  \u_dpd.opa_i                            0         0    000000000000000000000000
+  \u_dpd.opa_q                            0         0    000000000000000000000000
+  \u_dpd.out_is_q_r                       1         1                           1
+  \u_dpd.out_valid_r                      0         0                           0
+  \u_dpd.p0a                           3983       f8f              00111110001111
+  \u_dpd.p1a                           3969       f81              00111110000001
+  \u_dpd.p2a                           4047       fcf              00111111001111
+  \u_dpd.pend                             0         0                           0
+  \u_dpd.pend_q                           0         0                           0
+  \u_dpd.prod0                           88        58        00000000000001011000
+  \u_dpd.prod1                       651112     9ef68        10011110111101101000
+  \u_dpd.prod2                           41        29        00000000000000101001
+  \u_dpd.q2_hold                          0         0                    00000000
+  \u_dpd.q2_m2d                           0         0                    00000000
+  \u_dpd.r2reg                            0         0                    00000000
+  \u_dpd.reg_dpd_en                       1         1                           1
+  \u_dpd.reg_out_shift                    0         0                          00
+  \u_dpd.reg_residual_mode                0         0                           0
+  \u_dpd.res16_r                          0         0                           0
+  \u_dpd.res17_r                          0         0                           0
+  \u_dpd.rs0                              0         0                           0
+  \u_dpd.rs1                              0         0                           0
+  \u_dpd.rs2                              0         0                           0
+  \u_dpd.rst_ff                           0         0                           0
+  \u_dpd.rst_s                            0         0                           0
+  \u_dpd.sclk_sync                        4         4                         100
+  \u_dpd.sel_r                            0         0                          00
+  \u_dpd.sg0_r                            0         0                           0
+  \u_dpd.sg1_r                            0         0                           0
+  \u_dpd.sg2_r                            0         0                           0
+  \u_dpd.sh0                              0         0                          00
+  \u_dpd.sh1                              0         0                          00
+  \u_dpd.sh16_r                           0         0                          00
+  \u_dpd.sh17_r                           0         0                          00
+  \u_dpd.sh2                              0         0                          00
+  \u_dpd.slice_r                          0         0                000000000000
+  \u_dpd.spi_bit_cnt                      0         0                        0000
+  \u_dpd.spi_rw                           0         0                           0
+  \u_dpd.spi_shift_out                    0         0                    00000000
+  \u_dpd.st1                              0         0                           0
+  \u_dpd.st10                             0         0                           0
+  \u_dpd.st11                             0         0                           0
+  \u_dpd.st13                             0         0                           0
+  \u_dpd.st16_a                           0         0                           0
+  \u_dpd.st5                              0         0                           0
+  \u_dpd.st6                              0         0                           0
+  \u_dpd.st7                              0         0                           0
+  \u_dpd.st_p                             0         0            0000000000000000
+  \u_dpd.t00                             16        10                000000010000
+  \u_dpd.t10                            208        d0                000011010000
+  \u_dpd.t20                            576       240                001001000000
+  \u_dpd.x2_hold                          0         0                    00000000
+  \u_dpd.xi0                              0         0                    00000000
+  \u_dpd.xi1                              0         0                    00000000
+  \u_dpd.xi10_r                           0         0                    00000000
+  \u_dpd.xi11_r                           0         0                    00000000
+  \u_dpd.xi2                              0         0                    00000000
+  \u_dpd.xi_hold                          0         0                    00000000
+  \u_dpd.xq0                              0         0                    00000000
+  \u_dpd.xq1                              0         0                    00000000
+  \u_dpd.xq10_r                           0         0                    00000000
+  \u_dpd.xq11_r                           0         0                    00000000
+  \u_dpd.xq2                              0         0                    00000000
+  \u_dpd.y_by                             1         1                           1
+  \u_dpd.y_res                            0         0                           0
+  \u_dpd.y_sh                             0         0                          00
+  \u_dpd.y_vi                             0         0                           0
+  \u_dpd.y_vq                             0         0                           0
+  \u_dpd.y_x                              0         0                    00000000
+  \ui_in                                255        ff                    11111111
+  \uio_in                                 6         6                    00000110
+  \uio_out_gate                           0         0                    00000000
+  \uio_out_gold                         128        80                    10000000
+  \uo_out_gate                            0         0                    00000000
+  \uo_out_gold                            0         0                    00000000
+PIN_OBS_NS_PROVE
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 50697 cells to SAT database.
+Import proof-constraint: \ns_obs = 1'0
+Final proof equation: \ns_obs = 1'0
+Import show expression: \ns_y5_gold
+Import show expression: \ns_y5_gate
+Import show expression: \uo_out_gold
+Import show expression: \uo_out_gate
+Import show expression: \uio_out_gold
+Import show expression: \uio_out_gate
+Import show expression: \ns_diff
+Import show expression: \pin_diff
+Import show expression: \uio_in
+Import show expression: \ui_in
+Import show expression: \u_dpd.y_x
+Import show expression: \u_dpd.y_vq
+Import show expression: \u_dpd.y_vi
+Import show expression: \u_dpd.y_sh
+Import show expression: \u_dpd.y_res
+Import show expression: \u_dpd.y_by
+Import show expression: \u_dpd.xq2
+Import show expression: \u_dpd.xq11_r
+Import show expression: \u_dpd.xq10_r
+Import show expression: \u_dpd.xq1
+Import show expression: \u_dpd.xq0
+Import show expression: \u_dpd.xi_hold
+Import show expression: \u_dpd.xi2
+Import show expression: \u_dpd.xi11_r
+Import show expression: \u_dpd.xi10_r
+Import show expression: \u_dpd.xi1
+Import show expression: \u_dpd.xi0
+Import show expression: \u_dpd.x2_hold
+Import show expression: \u_dpd.t20
+Import show expression: \u_dpd.t10
+Import show expression: \u_dpd.t00
+Import show expression: \u_dpd.st_p
+Import show expression: \u_dpd.st7
+Import show expression: \u_dpd.st6
+Import show expression: \u_dpd.st5
+Import show expression: \u_dpd.st16_a
+Import show expression: \u_dpd.st13
+Import show expression: \u_dpd.st11
+Import show expression: \u_dpd.st10
+Import show expression: \u_dpd.st1
+Import show expression: \u_dpd.spi_shift_out
+Import show expression: \u_dpd.spi_rw
+Import show expression: \u_dpd.spi_bit_cnt
+Import show expression: \u_dpd.slice_r
+Import show expression: \u_dpd.sh2
+Import show expression: \u_dpd.sh17_r
+Import show expression: \u_dpd.sh16_r
+Import show expression: \u_dpd.sh1
+Import show expression: \u_dpd.sh0
+Import show expression: \u_dpd.sg2_r
+Import show expression: \u_dpd.sg1_r
+Import show expression: \u_dpd.sg0_r
+Import show expression: \u_dpd.sel_r
+Import show expression: \u_dpd.sclk_sync
+Import show expression: \u_dpd.rst_s
+Import show expression: \u_dpd.rst_ff
+Import show expression: \u_dpd.rs2
+Import show expression: \u_dpd.rs1
+Import show expression: \u_dpd.rs0
+Import show expression: \u_dpd.res17_r
+Import show expression: \u_dpd.res16_r
+Import show expression: \u_dpd.reg_residual_mode
+Import show expression: \u_dpd.reg_out_shift
+Import show expression: \u_dpd.reg_dpd_en
+Import show expression: \u_dpd.r2reg
+Import show expression: \u_dpd.q2_m2d
+Import show expression: \u_dpd.q2_hold
+Import show expression: \u_dpd.prod2
+Import show expression: \u_dpd.prod1
+Import show expression: \u_dpd.prod0
+Import show expression: \u_dpd.pend_q
+Import show expression: \u_dpd.pend
+Import show expression: \u_dpd.p2a
+Import show expression: \u_dpd.p1a
+Import show expression: \u_dpd.p0a
+Import show expression: \u_dpd.out_valid_r
+Import show expression: \u_dpd.out_is_q_r
+Import show expression: \u_dpd.opa_q
+Import show expression: \u_dpd.opa_i
+Import show expression: \u_dpd.lo2_r
+Import show expression: \u_dpd.lo1_r
+Import show expression: \u_dpd.lo0_r
+Import show expression: \u_dpd.hold_r
+Import show expression: \u_dpd.h42_r
+Import show expression: \u_dpd.h41_r
+Import show expression: \u_dpd.h40_r
+Import show expression: \u_dpd.g2q
+Import show expression: \u_dpd.g2i
+Import show expression: \u_dpd.g1i
+Import show expression: \u_dpd.g0q
+Import show expression: \u_dpd.g0i
+Import show expression: \u_dpd.flush_pulse
+Import show expression: \u_dpd.do_i
+Import show expression: \u_dpd.do_aq
+Import show expression: \u_dpd.do_ai
+Import show expression: \u_dpd.dlr1
+Import show expression: \u_dpd.dlr0
+Import show expression: \u_dpd.dlq1
+Import show expression: \u_dpd.dlq0
+Import show expression: \u_dpd.dli1
+Import show expression: \u_dpd.dli0
+Import show expression: \u_dpd.cs_n_sync
+Import show expression: \u_dpd.cin_i
+Import show expression: \u_dpd.cap9
+Import show expression: \u_dpd.cap4
+Import show expression: \u_dpd.c5_q2
+Import show expression: \u_dpd.c5_q1
+Import show expression: \u_dpd.c5_q0
+Import show expression: \u_dpd.c5_i2
+Import show expression: \u_dpd.c5_i1
+Import show expression: \u_dpd.c5_i0
+Import show expression: \u_dpd.c3_q2
+Import show expression: \u_dpd.c3_q1
+Import show expression: \u_dpd.c3_q0
+Import show expression: \u_dpd.c3_i2
+Import show expression: \u_dpd.c3_i1
+Import show expression: \u_dpd.c3_i0
+Import show expression: \u_dpd.c2_r
+Import show expression: \u_dpd.c1_r
+Import show expression: \u_dpd.c1_q2
+Import show expression: \u_dpd.c1_q1
+Import show expression: \u_dpd.c1_q0
+Import show expression: \u_dpd.c1_i2
+Import show expression: \u_dpd.c1_i1
+Import show expression: \u_dpd.c1_i0
+Import show expression: \u_dpd.c0_r
+Import show expression: \u_dpd.by2
+Import show expression: \u_dpd.by1
+Import show expression: \u_dpd.by0
+Import show expression: \u_dpd.br2
+Import show expression: \u_dpd.br1
+Import show expression: \u_dpd.br0
+Import show expression: \u_dpd.ar2
+Import show expression: \u_dpd.ar1
+Import show expression: \u_dpd.ar0
+Import show expression: \u_dpd.acc_q
+Import show expression: \u_dpd.acc_i
+Import show expression: \u_dpd.a2
+Import show expression: \u_dpd.a1
+Import show expression: \u_dpd.a0
+Import show expression: \rst_n
+Import show expression: \ov_yrnd9
+Import show expression: \ov_yrnd8
+Import show expression: \ov_yrnd7
+Import show expression: \ov_yrnd6
+Import show expression: \ov_yrnd5
+Import show expression: \ov_yrnd23
+Import show expression: \ov_yrnd22
+Import show expression: \ov_yrnd21
+Import show expression: \ov_yrnd20
+Import show expression: \ov_yrnd19
+Import show expression: \ov_yrnd18
+Import show expression: \ov_yrnd17
+Import show expression: \ov_yrnd16
+Import show expression: \ov_yrnd15
+Import show expression: \ov_yrnd14
+Import show expression: \ov_yrnd13
+Import show expression: \ov_yrnd12
+Import show expression: \ov_yrnd11
+Import show expression: \ov_yrnd10
+Import show expression: \ov_t21
+Import show expression: \ov_t11
+Import show expression: \ov_t01
+Import show expression: \ov_spi_shift_in
+Import show expression: \ov_opb_q
+Import show expression: \ov_opb_i
+Import show expression: \ena
+Import show expression: \clk
+
+Solving problem with 133902 variables and 348209 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name                           Dec       Hex                         Bin
+  ----------------------------- ----------- --------- ---------------------------
+  \clk                                    0         0                           0
+  \ena                                    0         0                           0
+  \ns_diff                                1         1                           1
+  \ns_y5_gate                             0         0                           0
+  \ns_y5_gold                             1         1                           1
+  \ov_opb_i                               0         0        00000000000000000000
+  \ov_opb_q                               0         0        00000000000000000000
+  \ov_spi_shift_in                        0         0                     0000000
+  \ov_t01                              1920       780                 11110000000
+  \ov_t11                              2023       7e7                 11111100111
+  \ov_t21                              1920       780                 11110000000
+  \ov_yrnd10                              0         0                           0
+  \ov_yrnd11                              0         0                           0
+  \ov_yrnd12                              0         0                           0
+  \ov_yrnd13                              0         0                           0
+  \ov_yrnd14                              0         0                           0
+  \ov_yrnd15                              0         0                           0
+  \ov_yrnd16                              0         0                           0
+  \ov_yrnd17                              0         0                           0
+  \ov_yrnd18                              0         0                           0
+  \ov_yrnd19                              0         0                           0
+  \ov_yrnd20                              0         0                           0
+  \ov_yrnd21                              0         0                           0
+  \ov_yrnd22                              0         0                           0
+  \ov_yrnd23                              0         0                           0
+  \ov_yrnd5                               1         1                           1
+  \ov_yrnd6                               0         0                           0
+  \ov_yrnd7                               0         0                           0
+  \ov_yrnd8                               0         0                           0
+  \ov_yrnd9                               0         0                           0
+  \pin_diff                               1         1                           1
+  \rst_n                                  0         0                           0
+  \u_dpd.a0                               0         0                           0
+  \u_dpd.a1                               0         0                           0
+  \u_dpd.a2                               0         0                           0
+  \u_dpd.acc_i                            0         0    000000000000000000000000
+  \u_dpd.acc_q                            0         0    000000000000000000000000
+  \u_dpd.ar0                              0         0                    00000000
+  \u_dpd.ar1                              0         0                    00000000
+  \u_dpd.ar2                              0         0                    00000000
+  \u_dpd.br0                              0         0                000000000000
+  \u_dpd.br1                              0         0                000000000000
+  \u_dpd.br2                              0         0                000000000000
+  \u_dpd.by0                              0         0                           0
+  \u_dpd.by1                              0         0                           0
+  \u_dpd.by2                              0         0                           0
+  \u_dpd.c0_r                             1         1                    00000001
+  \u_dpd.c1_i0                            0         0                    00000000
+  \u_dpd.c1_i1                            0         0                    00000000
+  \u_dpd.c1_i2                            0         0                    00000000
+  \u_dpd.c1_q0                            0         0                    00000000
+  \u_dpd.c1_q1                            0         0                    00000000
+  \u_dpd.c1_q2                            0         0                    00000000
+  \u_dpd.c1_r                             2         2                    00000010
+  \u_dpd.c2_r                             0         0                    00000000
+  \u_dpd.c3_i0                            0         0                    00000000
+  \u_dpd.c3_i1                            0         0                    00000000
+  \u_dpd.c3_i2                            0         0                    00000000
+  \u_dpd.c3_q0                            0         0                    00000000
+  \u_dpd.c3_q1                            0         0                    00000000
+  \u_dpd.c3_q2                            0         0                    00000000
+  \u_dpd.c5_i0                            0         0                    00000000
+  \u_dpd.c5_i1                            0         0                    00000000
+  \u_dpd.c5_i2                            0         0                    00000000
+  \u_dpd.c5_q0                            0         0                    00000000
+  \u_dpd.c5_q1                            0         0                    00000000
+  \u_dpd.c5_q2                            0         0                    00000000
+  \u_dpd.cap4                             0         0                           0
+  \u_dpd.cap9                             0         0                           0
+  \u_dpd.cin_i                            0         0                           0
+  \u_dpd.cs_n_sync                        2         2                          10
+  \u_dpd.dli0                             0         0                    00000000
+  \u_dpd.dli1                             0         0                    00000000
+  \u_dpd.dlq0                             0         0                    00000000
+  \u_dpd.dlq1                             0         0                    00000000
+  \u_dpd.dlr0                             0         0                    00000000
+  \u_dpd.dlr1                             0         0                    00000000
+  \u_dpd.do_ai                            0         0                           0
+  \u_dpd.do_aq                            0         0                           0
+  \u_dpd.do_i                             0         0                           0
+  \u_dpd.flush_pulse                      0         0                           0
+  \u_dpd.g0i                              0         0                000000000000
+  \u_dpd.g0q                              0         0                000000000000
+  \u_dpd.g1i                              0         0                000000000000
+  \u_dpd.g2i                              0         0                000000000000
+  \u_dpd.g2q                              0         0                000000000000
+  \u_dpd.h40_r                            0         0                        0000
+  \u_dpd.h41_r                            0         0                        0000
+  \u_dpd.h42_r                            0         0                        0000
+  \u_dpd.hold_r                           0         0                    00000000
+  \u_dpd.lo0_r                            0         0               0000000000000
+  \u_dpd.lo1_r                            0         0               0000000000000
+  \u_dpd.lo2_r                            0         0               0000000000000
+  \u_dpd.opa_i                            0         0    000000000000000000000000
+  \u_dpd.opa_q                            0         0    000000000000000000000000
+  \u_dpd.out_is_q_r                       1         1                           1
+  \u_dpd.out_valid_r                      0         0                           0
+  \u_dpd.p0a                              0         0              00000000000000
+  \u_dpd.p1a                              0         0              00000000000000
+  \u_dpd.p2a                              0         0              00000000000000
+  \u_dpd.pend                             0         0                           0
+  \u_dpd.pend_q                           0         0                           0
+  \u_dpd.prod0                       524528     800f0        10000000000011110000
+  \u_dpd.prod1                         3792       ed0        00000000111011010000
+  \u_dpd.prod2                          588       24c        00000000001001001100
+  \u_dpd.q2_hold                          0         0                    00000000
+  \u_dpd.q2_m2d                           0         0                    00000000
+  \u_dpd.r2reg                            0         0                    00000000
+  \u_dpd.reg_dpd_en                       1         1                           1
+  \u_dpd.reg_out_shift                    0         0                          00
+  \u_dpd.reg_residual_mode                0         0                           0
+  \u_dpd.res16_r                          0         0                           0
+  \u_dpd.res17_r                          0         0                           0
+  \u_dpd.rs0                              0         0                           0
+  \u_dpd.rs1                              0         0                           0
+  \u_dpd.rs2                              0         0                           0
+  \u_dpd.rst_ff                           0         0                           0
+  \u_dpd.rst_s                            1         1                           1
+  \u_dpd.sclk_sync                        4         4                         100
+  \u_dpd.sel_r                            0         0                          00
+  \u_dpd.sg0_r                            0         0                           0
+  \u_dpd.sg1_r                            0         0                           0
+  \u_dpd.sg2_r                            0         0                           0
+  \u_dpd.sh0                              0         0                          00
+  \u_dpd.sh1                              0         0                          00
+  \u_dpd.sh16_r                           0         0                          00
+  \u_dpd.sh17_r                           0         0                          00
+  \u_dpd.sh2                              0         0                          00
+  \u_dpd.slice_r                          0         0                000000000000
+  \u_dpd.spi_bit_cnt                      0         0                        0000
+  \u_dpd.spi_rw                           0         0                           0
+  \u_dpd.spi_shift_out                    0         0                    00000000
+  \u_dpd.st1                              0         0                           0
+  \u_dpd.st10                             0         0                           0
+  \u_dpd.st11                             0         0                           0
+  \u_dpd.st13                             0         0                           0
+  \u_dpd.st16_a                           0         0                           0
+  \u_dpd.st5                              0         0                           0
+  \u_dpd.st6                              0         0                           0
+  \u_dpd.st7                              0         0                           0
+  \u_dpd.st_p                             0         0            0000000000000000
+  \u_dpd.t00                           1024       400                010000000000
+  \u_dpd.t10                            200        c8                000011001000
+  \u_dpd.t20                           1024       400                010000000000
+  \u_dpd.x2_hold                          0         0                    00000000
+  \u_dpd.xi0                              0         0                    00000000
+  \u_dpd.xi1                              0         0                    00000000
+  \u_dpd.xi10_r                           0         0                    00000000
+  \u_dpd.xi11_r                           0         0                    00000000
+  \u_dpd.xi2                              0         0                    00000000
+  \u_dpd.xi_hold                          0         0                    00000000
+  \u_dpd.xq0                              0         0                    00000000
+  \u_dpd.xq1                              0         0                    00000000
+  \u_dpd.xq10_r                           0         0                    00000000
+  \u_dpd.xq11_r                           0         0                    00000000
+  \u_dpd.xq2                              0         0                    00000000
+  \u_dpd.y_by                             1         1                           1
+  \u_dpd.y_res                            0         0                           0
+  \u_dpd.y_sh                             0         0                          00
+  \u_dpd.y_vi                             0         0                           0
+  \u_dpd.y_vq                             0         0                           0
+  \u_dpd.y_x                              0         0                    00000000
+  \ui_in                                255        ff                    11111111
+  \uio_in                                 6         6                    00000110
+  \uio_out_gate                           0         0                    00000000
+  \uio_out_gold                         128        80                    10000000
+  \uo_out_gate                            0         0                    00000000
+  \uo_out_gold                            0         0                    00000000
+PIN_OBS_LO2_WITNESS
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Import set-constraint: \lo2_diff = 1'1
+Final constraint equation: \lo2_diff = 1'1
+Imported 50697 cells to SAT database.
+Import show expression: \u_dpd.lo2_gold
+Import show expression: \u_dpd.lo2_gate
+Import show expression: \uo_out_gold
+Import show expression: \uo_out_gate
+Import show expression: \uio_out_gold
+Import show expression: \uio_out_gate
+Import show expression: \lo2_diff
+Import show expression: \pin_diff
+Import show expression: \uio_in
+Import show expression: \ui_in
+Import show expression: \u_dpd.y_x
+Import show expression: \u_dpd.y_vq
+Import show expression: \u_dpd.y_vi
+Import show expression: \u_dpd.y_sh
+Import show expression: \u_dpd.y_res
+Import show expression: \u_dpd.y_by
+Import show expression: \u_dpd.xq2
+Import show expression: \u_dpd.xq11_r
+Import show expression: \u_dpd.xq10_r
+Import show expression: \u_dpd.xq1
+Import show expression: \u_dpd.xq0
+Import show expression: \u_dpd.xi_hold
+Import show expression: \u_dpd.xi2
+Import show expression: \u_dpd.xi11_r
+Import show expression: \u_dpd.xi10_r
+Import show expression: \u_dpd.xi1
+Import show expression: \u_dpd.xi0
+Import show expression: \u_dpd.x2_hold
+Import show expression: \u_dpd.t20
+Import show expression: \u_dpd.t10
+Import show expression: \u_dpd.t00
+Import show expression: \u_dpd.st_p
+Import show expression: \u_dpd.st7
+Import show expression: \u_dpd.st6
+Import show expression: \u_dpd.st5
+Import show expression: \u_dpd.st16_a
+Import show expression: \u_dpd.st13
+Import show expression: \u_dpd.st11
+Import show expression: \u_dpd.st10
+Import show expression: \u_dpd.st1
+Import show expression: \u_dpd.spi_shift_out
+Import show expression: \u_dpd.spi_rw
+Import show expression: \u_dpd.spi_bit_cnt
+Import show expression: \u_dpd.slice_r
+Import show expression: \u_dpd.sh2
+Import show expression: \u_dpd.sh17_r
+Import show expression: \u_dpd.sh16_r
+Import show expression: \u_dpd.sh1
+Import show expression: \u_dpd.sh0
+Import show expression: \u_dpd.sg2_r
+Import show expression: \u_dpd.sg1_r
+Import show expression: \u_dpd.sg0_r
+Import show expression: \u_dpd.sel_r
+Import show expression: \u_dpd.sclk_sync
+Import show expression: \u_dpd.rst_s
+Import show expression: \u_dpd.rst_ff
+Import show expression: \u_dpd.rs2
+Import show expression: \u_dpd.rs1
+Import show expression: \u_dpd.rs0
+Import show expression: \u_dpd.res17_r
+Import show expression: \u_dpd.res16_r
+Import show expression: \u_dpd.reg_residual_mode
+Import show expression: \u_dpd.reg_out_shift
+Import show expression: \u_dpd.reg_dpd_en
+Import show expression: \u_dpd.r2reg
+Import show expression: \u_dpd.q2_m2d
+Import show expression: \u_dpd.q2_hold
+Import show expression: \u_dpd.prod2
+Import show expression: \u_dpd.prod1
+Import show expression: \u_dpd.prod0
+Import show expression: \u_dpd.pend_q
+Import show expression: \u_dpd.pend
+Import show expression: \u_dpd.p2a
+Import show expression: \u_dpd.p1a
+Import show expression: \u_dpd.p0a
+Import show expression: \u_dpd.out_valid_r
+Import show expression: \u_dpd.out_is_q_r
+Import show expression: \u_dpd.opa_q
+Import show expression: \u_dpd.opa_i
+Import show expression: \u_dpd.lo2_r
+Import show expression: \u_dpd.lo1_r
+Import show expression: \u_dpd.lo0_r
+Import show expression: \u_dpd.hold_r
+Import show expression: \u_dpd.h42_r
+Import show expression: \u_dpd.h41_r
+Import show expression: \u_dpd.h40_r
+Import show expression: \u_dpd.g2q
+Import show expression: \u_dpd.g2i
+Import show expression: \u_dpd.g1i
+Import show expression: \u_dpd.g0q
+Import show expression: \u_dpd.g0i
+Import show expression: \u_dpd.flush_pulse
+Import show expression: \u_dpd.do_i
+Import show expression: \u_dpd.do_aq
+Import show expression: \u_dpd.do_ai
+Import show expression: \u_dpd.dlr1
+Import show expression: \u_dpd.dlr0
+Import show expression: \u_dpd.dlq1
+Import show expression: \u_dpd.dlq0
+Import show expression: \u_dpd.dli1
+Import show expression: \u_dpd.dli0
+Import show expression: \u_dpd.cs_n_sync
+Import show expression: \u_dpd.cin_i
+Import show expression: \u_dpd.cap9
+Import show expression: \u_dpd.cap4
+Import show expression: \u_dpd.c5_q2
+Import show expression: \u_dpd.c5_q1
+Import show expression: \u_dpd.c5_q0
+Import show expression: \u_dpd.c5_i2
+Import show expression: \u_dpd.c5_i1
+Import show expression: \u_dpd.c5_i0
+Import show expression: \u_dpd.c3_q2
+Import show expression: \u_dpd.c3_q1
+Import show expression: \u_dpd.c3_q0
+Import show expression: \u_dpd.c3_i2
+Import show expression: \u_dpd.c3_i1
+Import show expression: \u_dpd.c3_i0
+Import show expression: \u_dpd.c2_r
+Import show expression: \u_dpd.c1_r
+Import show expression: \u_dpd.c1_q2
+Import show expression: \u_dpd.c1_q1
+Import show expression: \u_dpd.c1_q0
+Import show expression: \u_dpd.c1_i2
+Import show expression: \u_dpd.c1_i1
+Import show expression: \u_dpd.c1_i0
+Import show expression: \u_dpd.c0_r
+Import show expression: \u_dpd.by2
+Import show expression: \u_dpd.by1
+Import show expression: \u_dpd.by0
+Import show expression: \u_dpd.br2
+Import show expression: \u_dpd.br1
+Import show expression: \u_dpd.br0
+Import show expression: \u_dpd.ar2
+Import show expression: \u_dpd.ar1
+Import show expression: \u_dpd.ar0
+Import show expression: \u_dpd.acc_q
+Import show expression: \u_dpd.acc_i
+Import show expression: \u_dpd.a2
+Import show expression: \u_dpd.a1
+Import show expression: \u_dpd.a0
+Import show expression: \rst_n
+Import show expression: \ov_yrnd9
+Import show expression: \ov_yrnd8
+Import show expression: \ov_yrnd7
+Import show expression: \ov_yrnd6
+Import show expression: \ov_yrnd5
+Import show expression: \ov_yrnd23
+Import show expression: \ov_yrnd22
+Import show expression: \ov_yrnd21
+Import show expression: \ov_yrnd20
+Import show expression: \ov_yrnd19
+Import show expression: \ov_yrnd18
+Import show expression: \ov_yrnd17
+Import show expression: \ov_yrnd16
+Import show expression: \ov_yrnd15
+Import show expression: \ov_yrnd14
+Import show expression: \ov_yrnd13
+Import show expression: \ov_yrnd12
+Import show expression: \ov_yrnd11
+Import show expression: \ov_yrnd10
+Import show expression: \ov_t21
+Import show expression: \ov_t11
+Import show expression: \ov_t01
+Import show expression: \ov_spi_shift_in
+Import show expression: \ov_opb_q
+Import show expression: \ov_opb_i
+Import show expression: \ena
+Import show expression: \clk
+
+Solving problem with 133902 variables and 348208 clauses..
+SAT solving finished - model found:
+
+  Signal Name                           Dec       Hex                         Bin
+  ----------------------------- ----------- --------- ---------------------------
+  \clk                                    0         0                           0
+  \ena                                    0         0                           0
+  \lo2_diff                               1         1                           1
+  \ov_opb_i                               0         0        00000000000000000000
+  \ov_opb_q                               0         0        00000000000000000000
+  \ov_spi_shift_in                        0         0                     0000000
+  \ov_t01                              1536       600                 11000000000
+  \ov_t11                              2023       7e7                 11111100111
+  \ov_t21                              1976       7b8                 11110111000
+  \ov_yrnd10                              0         0                           0
+  \ov_yrnd11                              0         0                           0
+  \ov_yrnd12                              0         0                           0
+  \ov_yrnd13                              0         0                           0
+  \ov_yrnd14                              0         0                           0
+  \ov_yrnd15                              0         0                           0
+  \ov_yrnd16                              0         0                           0
+  \ov_yrnd17                              0         0                           0
+  \ov_yrnd18                              0         0                           0
+  \ov_yrnd19                              0         0                           0
+  \ov_yrnd20                              0         0                           0
+  \ov_yrnd21                              0         0                           0
+  \ov_yrnd22                              0         0                           0
+  \ov_yrnd23                              0         0                           0
+  \ov_yrnd5                               0         0                           0
+  \ov_yrnd6                               0         0                           0
+  \ov_yrnd7                               0         0                           0
+  \ov_yrnd8                               0         0                           0
+  \ov_yrnd9                               0         0                           0
+  \pin_diff                               0         0                           0
+  \rst_n                                  0         0                           0
+  \u_dpd.a0                               0         0                           0
+  \u_dpd.a1                               0         0                           0
+  \u_dpd.a2                               0         0                           0
+  \u_dpd.acc_i                            0         0    000000000000000000000000
+  \u_dpd.acc_q                            0         0    000000000000000000000000
+  \u_dpd.ar0                              0         0                    00000000
+  \u_dpd.ar1                              0         0                    00000000
+  \u_dpd.ar2                              0         0                    00000000
+  \u_dpd.br0                              0         0                000000000000
+  \u_dpd.br1                              0         0                000000000000
+  \u_dpd.br2                              0         0                000000000000
+  \u_dpd.by0                              0         0                           0
+  \u_dpd.by1                              0         0                           0
+  \u_dpd.by2                              0         0                           0
+  \u_dpd.c0_r                             0         0                    00000000
+  \u_dpd.c1_i0                            0         0                    00000000
+  \u_dpd.c1_i1                            0         0                    00000000
+  \u_dpd.c1_i2                            0         0                    00000000
+  \u_dpd.c1_q0                            0         0                    00000000
+  \u_dpd.c1_q1                            0         0                    00000000
+  \u_dpd.c1_q2                            0         0                    00000000
+  \u_dpd.c1_r                           236        ec                    11101100
+  \u_dpd.c2_r                             0         0                    00000000
+  \u_dpd.c3_i0                            0         0                    00000000
+  \u_dpd.c3_i1                            0         0                    00000000
+  \u_dpd.c3_i2                            0         0                    00000000
+  \u_dpd.c3_q0                            0         0                    00000000
+  \u_dpd.c3_q1                            0         0                    00000000
+  \u_dpd.c3_q2                            0         0                    00000000
+  \u_dpd.c5_i0                            0         0                    00000000
+  \u_dpd.c5_i1                            0         0                    00000000
+  \u_dpd.c5_i2                            0         0                    00000000
+  \u_dpd.c5_q0                            0         0                    00000000
+  \u_dpd.c5_q1                            0         0                    00000000
+  \u_dpd.c5_q2                            0         0                    00000000
+  \u_dpd.cap4                             0         0                           0
+  \u_dpd.cap9                             0         0                           0
+  \u_dpd.cin_i                            0         0                           0
+  \u_dpd.cs_n_sync                        0         0                          00
+  \u_dpd.dli0                             0         0                    00000000
+  \u_dpd.dli1                             0         0                    00000000
+  \u_dpd.dlq0                             0         0                    00000000
+  \u_dpd.dlq1                             0         0                    00000000
+  \u_dpd.dlr0                             0         0                    00000000
+  \u_dpd.dlr1                             0         0                    00000000
+  \u_dpd.do_ai                            0         0                           0
+  \u_dpd.do_aq                            0         0                           0
+  \u_dpd.do_i                             0         0                           0
+  \u_dpd.flush_pulse                      0         0                           0
+  \u_dpd.g0i                              0         0                000000000000
+  \u_dpd.g0q                              0         0                000000000000
+  \u_dpd.g1i                              0         0                000000000000
+  \u_dpd.g2i                              0         0                000000000000
+  \u_dpd.g2q                              0         0                000000000000
+  \u_dpd.h40_r                            0         0                        0000
+  \u_dpd.h41_r                            0         0                        0000
+  \u_dpd.h42_r                            0         0                        0000
+  \u_dpd.hold_r                           0         0                    00000000
+  \u_dpd.lo0_r                            0         0               0000000000000
+  \u_dpd.lo1_r                            0         0               0000000000000
+  \u_dpd.lo2_gate                         0         0               0000000000000
+  \u_dpd.lo2_gold                         1         1               0000000000001
+  \u_dpd.lo2_r                            0         0               0000000000000
+  \u_dpd.opa_i                            0         0    000000000000000000000000
+  \u_dpd.opa_q                            0         0    000000000000000000000000
+  \u_dpd.out_is_q_r                       0         0                           0
+  \u_dpd.out_valid_r                      0         0                           0
+  \u_dpd.p0a                           3983       f8f              00111110001111
+  \u_dpd.p1a                           3969       f81              00111110000001
+  \u_dpd.p2a                           4047       fcf              00111111001111
+  \u_dpd.pend                             0         0                           0
+  \u_dpd.pend_q                           0         0                           0
+  \u_dpd.prod0                           88        58        00000000000001011000
+  \u_dpd.prod1                       651112     9ef68        10011110111101101000
+  \u_dpd.prod2                           41        29        00000000000000101001
+  \u_dpd.q2_hold                          0         0                    00000000
+  \u_dpd.q2_m2d                           0         0                    00000000
+  \u_dpd.r2reg                            0         0                    00000000
+  \u_dpd.reg_dpd_en                       1         1                           1
+  \u_dpd.reg_out_shift                    0         0                          00
+  \u_dpd.reg_residual_mode                0         0                           0
+  \u_dpd.res16_r                          0         0                           0
+  \u_dpd.res17_r                          0         0                           0
+  \u_dpd.rs0                              0         0                           0
+  \u_dpd.rs1                              0         0                           0
+  \u_dpd.rs2                              0         0                           0
+  \u_dpd.rst_ff                           0         0                           0
+  \u_dpd.rst_s                            0         0                           0
+  \u_dpd.sclk_sync                        0         0                         000
+  \u_dpd.sel_r                            0         0                          00
+  \u_dpd.sg0_r                            0         0                           0
+  \u_dpd.sg1_r                            0         0                           0
+  \u_dpd.sg2_r                            0         0                           0
+  \u_dpd.sh0                              0         0                          00
+  \u_dpd.sh1                              0         0                          00
+  \u_dpd.sh16_r                           0         0                          00
+  \u_dpd.sh17_r                           0         0                          00
+  \u_dpd.sh2                              0         0                          00
+  \u_dpd.slice_r                          0         0                000000000000
+  \u_dpd.spi_bit_cnt                      0         0                        0000
+  \u_dpd.spi_rw                           0         0                           0
+  \u_dpd.spi_shift_out                    0         0                    00000000
+  \u_dpd.st1                              0         0                           0
+  \u_dpd.st10                             0         0                           0
+  \u_dpd.st11                             0         0                           0
+  \u_dpd.st13                             0         0                           0
+  \u_dpd.st16_a                           0         0                           0
+  \u_dpd.st5                              0         0                           0
+  \u_dpd.st6                              0         0                           0
+  \u_dpd.st7                              0         0                           0
+  \u_dpd.st_p                             0         0            0000000000000000
+  \u_dpd.t00                              0         0                000000000000
+  \u_dpd.t10                            200        c8                000011001000
+  \u_dpd.t20                            576       240                001001000000
+  \u_dpd.x2_hold                          0         0                    00000000
+  \u_dpd.xi0                              0         0                    00000000
+  \u_dpd.xi1                              0         0                    00000000
+  \u_dpd.xi10_r                           0         0                    00000000
+  \u_dpd.xi11_r                           0         0                    00000000
+  \u_dpd.xi2                              0         0                    00000000
+  \u_dpd.xi_hold                          0         0                    00000000
+  \u_dpd.xq0                              0         0                    00000000
+  \u_dpd.xq1                              0         0                    00000000
+  \u_dpd.xq10_r                           0         0                    00000000
+  \u_dpd.xq11_r                           0         0                    00000000
+  \u_dpd.xq2                              0         0                    00000000
+  \u_dpd.y_by                             1         1                           1
+  \u_dpd.y_res                            0         0                           0
+  \u_dpd.y_sh                             0         0                          00
+  \u_dpd.y_vi                             0         0                           0
+  \u_dpd.y_vq                             0         0                           0
+  \u_dpd.y_x                              0         0                    00000000
+  \ui_in                                255        ff                    11111111
+  \uio_in                                 6         6                    00000110
+  \uio_out_gate                           0         0                    00000000
+  \uio_out_gold                           0         0                    00000000
+  \uo_out_gate                            0         0                    00000000
+  \uo_out_gold                            0         0                    00000000
+PIN_OBS_NS_WITNESS
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Import set-constraint: \ns_diff = 1'1
+Final constraint equation: \ns_diff = 1'1
+Imported 50697 cells to SAT database.
+Import show expression: \ns_y5_gold
+Import show expression: \ns_y5_gate
+Import show expression: \uo_out_gold
+Import show expression: \uo_out_gate
+Import show expression: \uio_out_gold
+Import show expression: \uio_out_gate
+Import show expression: \ns_diff
+Import show expression: \pin_diff
+Import show expression: \uio_in
+Import show expression: \ui_in
+Import show expression: \u_dpd.y_x
+Import show expression: \u_dpd.y_vq
+Import show expression: \u_dpd.y_vi
+Import show expression: \u_dpd.y_sh
+Import show expression: \u_dpd.y_res
+Import show expression: \u_dpd.y_by
+Import show expression: \u_dpd.xq2
+Import show expression: \u_dpd.xq11_r
+Import show expression: \u_dpd.xq10_r
+Import show expression: \u_dpd.xq1
+Import show expression: \u_dpd.xq0
+Import show expression: \u_dpd.xi_hold
+Import show expression: \u_dpd.xi2
+Import show expression: \u_dpd.xi11_r
+Import show expression: \u_dpd.xi10_r
+Import show expression: \u_dpd.xi1
+Import show expression: \u_dpd.xi0
+Import show expression: \u_dpd.x2_hold
+Import show expression: \u_dpd.t20
+Import show expression: \u_dpd.t10
+Import show expression: \u_dpd.t00
+Import show expression: \u_dpd.st_p
+Import show expression: \u_dpd.st7
+Import show expression: \u_dpd.st6
+Import show expression: \u_dpd.st5
+Import show expression: \u_dpd.st16_a
+Import show expression: \u_dpd.st13
+Import show expression: \u_dpd.st11
+Import show expression: \u_dpd.st10
+Import show expression: \u_dpd.st1
+Import show expression: \u_dpd.spi_shift_out
+Import show expression: \u_dpd.spi_rw
+Import show expression: \u_dpd.spi_bit_cnt
+Import show expression: \u_dpd.slice_r
+Import show expression: \u_dpd.sh2
+Import show expression: \u_dpd.sh17_r
+Import show expression: \u_dpd.sh16_r
+Import show expression: \u_dpd.sh1
+Import show expression: \u_dpd.sh0
+Import show expression: \u_dpd.sg2_r
+Import show expression: \u_dpd.sg1_r
+Import show expression: \u_dpd.sg0_r
+Import show expression: \u_dpd.sel_r
+Import show expression: \u_dpd.sclk_sync
+Import show expression: \u_dpd.rst_s
+Import show expression: \u_dpd.rst_ff
+Import show expression: \u_dpd.rs2
+Import show expression: \u_dpd.rs1
+Import show expression: \u_dpd.rs0
+Import show expression: \u_dpd.res17_r
+Import show expression: \u_dpd.res16_r
+Import show expression: \u_dpd.reg_residual_mode
+Import show expression: \u_dpd.reg_out_shift
+Import show expression: \u_dpd.reg_dpd_en
+Import show expression: \u_dpd.r2reg
+Import show expression: \u_dpd.q2_m2d
+Import show expression: \u_dpd.q2_hold
+Import show expression: \u_dpd.prod2
+Import show expression: \u_dpd.prod1
+Import show expression: \u_dpd.prod0
+Import show expression: \u_dpd.pend_q
+Import show expression: \u_dpd.pend
+Import show expression: \u_dpd.p2a
+Import show expression: \u_dpd.p1a
+Import show expression: \u_dpd.p0a
+Import show expression: \u_dpd.out_valid_r
+Import show expression: \u_dpd.out_is_q_r
+Import show expression: \u_dpd.opa_q
+Import show expression: \u_dpd.opa_i
+Import show expression: \u_dpd.lo2_r
+Import show expression: \u_dpd.lo1_r
+Import show expression: \u_dpd.lo0_r
+Import show expression: \u_dpd.hold_r
+Import show expression: \u_dpd.h42_r
+Import show expression: \u_dpd.h41_r
+Import show expression: \u_dpd.h40_r
+Import show expression: \u_dpd.g2q
+Import show expression: \u_dpd.g2i
+Import show expression: \u_dpd.g1i
+Import show expression: \u_dpd.g0q
+Import show expression: \u_dpd.g0i
+Import show expression: \u_dpd.flush_pulse
+Import show expression: \u_dpd.do_i
+Import show expression: \u_dpd.do_aq
+Import show expression: \u_dpd.do_ai
+Import show expression: \u_dpd.dlr1
+Import show expression: \u_dpd.dlr0
+Import show expression: \u_dpd.dlq1
+Import show expression: \u_dpd.dlq0
+Import show expression: \u_dpd.dli1
+Import show expression: \u_dpd.dli0
+Import show expression: \u_dpd.cs_n_sync
+Import show expression: \u_dpd.cin_i
+Import show expression: \u_dpd.cap9
+Import show expression: \u_dpd.cap4
+Import show expression: \u_dpd.c5_q2
+Import show expression: \u_dpd.c5_q1
+Import show expression: \u_dpd.c5_q0
+Import show expression: \u_dpd.c5_i2
+Import show expression: \u_dpd.c5_i1
+Import show expression: \u_dpd.c5_i0
+Import show expression: \u_dpd.c3_q2
+Import show expression: \u_dpd.c3_q1
+Import show expression: \u_dpd.c3_q0
+Import show expression: \u_dpd.c3_i2
+Import show expression: \u_dpd.c3_i1
+Import show expression: \u_dpd.c3_i0
+Import show expression: \u_dpd.c2_r
+Import show expression: \u_dpd.c1_r
+Import show expression: \u_dpd.c1_q2
+Import show expression: \u_dpd.c1_q1
+Import show expression: \u_dpd.c1_q0
+Import show expression: \u_dpd.c1_i2
+Import show expression: \u_dpd.c1_i1
+Import show expression: \u_dpd.c1_i0
+Import show expression: \u_dpd.c0_r
+Import show expression: \u_dpd.by2
+Import show expression: \u_dpd.by1
+Import show expression: \u_dpd.by0
+Import show expression: \u_dpd.br2
+Import show expression: \u_dpd.br1
+Import show expression: \u_dpd.br0
+Import show expression: \u_dpd.ar2
+Import show expression: \u_dpd.ar1
+Import show expression: \u_dpd.ar0
+Import show expression: \u_dpd.acc_q
+Import show expression: \u_dpd.acc_i
+Import show expression: \u_dpd.a2
+Import show expression: \u_dpd.a1
+Import show expression: \u_dpd.a0
+Import show expression: \rst_n
+Import show expression: \ov_yrnd9
+Import show expression: \ov_yrnd8
+Import show expression: \ov_yrnd7
+Import show expression: \ov_yrnd6
+Import show expression: \ov_yrnd5
+Import show expression: \ov_yrnd23
+Import show expression: \ov_yrnd22
+Import show expression: \ov_yrnd21
+Import show expression: \ov_yrnd20
+Import show expression: \ov_yrnd19
+Import show expression: \ov_yrnd18
+Import show expression: \ov_yrnd17
+Import show expression: \ov_yrnd16
+Import show expression: \ov_yrnd15
+Import show expression: \ov_yrnd14
+Import show expression: \ov_yrnd13
+Import show expression: \ov_yrnd12
+Import show expression: \ov_yrnd11
+Import show expression: \ov_yrnd10
+Import show expression: \ov_t21
+Import show expression: \ov_t11
+Import show expression: \ov_t01
+Import show expression: \ov_spi_shift_in
+Import show expression: \ov_opb_q
+Import show expression: \ov_opb_i
+Import show expression: \ena
+Import show expression: \clk
+
+Solving problem with 133902 variables and 348208 clauses..
+SAT solving finished - model found:
+
+  Signal Name                           Dec       Hex                         Bin
+  ----------------------------- ----------- --------- ---------------------------
+  \clk                                    0         0                           0
+  \ena                                    0         0                           0
+  \ns_diff                                1         1                           1
+  \ns_y5_gate                             0         0                           0
+  \ns_y5_gold                             1         1                           1
+  \ov_opb_i                               0         0        00000000000000000000
+  \ov_opb_q                               0         0        00000000000000000000
+  \ov_spi_shift_in                        0         0                     0000000
+  \ov_t01                              1920       780                 11110000000
+  \ov_t11                              2023       7e7                 11111100111
+  \ov_t21                              1920       780                 11110000000
+  \ov_yrnd10                              0         0                           0
+  \ov_yrnd11                              0         0                           0
+  \ov_yrnd12                              0         0                           0
+  \ov_yrnd13                              0         0                           0
+  \ov_yrnd14                              0         0                           0
+  \ov_yrnd15                              0         0                           0
+  \ov_yrnd16                              0         0                           0
+  \ov_yrnd17                              0         0                           0
+  \ov_yrnd18                              0         0                           0
+  \ov_yrnd19                              0         0                           0
+  \ov_yrnd20                              0         0                           0
+  \ov_yrnd21                              0         0                           0
+  \ov_yrnd22                              0         0                           0
+  \ov_yrnd23                              0         0                           0
+  \ov_yrnd5                               1         1                           1
+  \ov_yrnd6                               0         0                           0
+  \ov_yrnd7                               0         0                           0
+  \ov_yrnd8                               0         0                           0
+  \ov_yrnd9                               0         0                           0
+  \pin_diff                               0         0                           0
+  \rst_n                                  0         0                           0
+  \u_dpd.a0                               0         0                           0
+  \u_dpd.a1                               0         0                           0
+  \u_dpd.a2                               0         0                           0
+  \u_dpd.acc_i                            0         0    000000000000000000000000
+  \u_dpd.acc_q                            0         0    000000000000000000000000
+  \u_dpd.ar0                              0         0                    00000000
+  \u_dpd.ar1                              0         0                    00000000
+  \u_dpd.ar2                              0         0                    00000000
+  \u_dpd.br0                              0         0                000000000000
+  \u_dpd.br1                              0         0                000000000000
+  \u_dpd.br2                              0         0                000000000000
+  \u_dpd.by0                              0         0                           0
+  \u_dpd.by1                              0         0                           0
+  \u_dpd.by2                              0         0                           0
+  \u_dpd.c0_r                             3         3                    00000011
+  \u_dpd.c1_i0                            0         0                    00000000
+  \u_dpd.c1_i1                            0         0                    00000000
+  \u_dpd.c1_i2                            0         0                    00000000
+  \u_dpd.c1_q0                            0         0                    00000000
+  \u_dpd.c1_q1                            0         0                    00000000
+  \u_dpd.c1_q2                            0         0                    00000000
+  \u_dpd.c1_r                             0         0                    00000000
+  \u_dpd.c2_r                             0         0                    00000000
+  \u_dpd.c3_i0                            0         0                    00000000
+  \u_dpd.c3_i1                            0         0                    00000000
+  \u_dpd.c3_i2                            0         0                    00000000
+  \u_dpd.c3_q0                            0         0                    00000000
+  \u_dpd.c3_q1                            0         0                    00000000
+  \u_dpd.c3_q2                            0         0                    00000000
+  \u_dpd.c5_i0                            0         0                    00000000
+  \u_dpd.c5_i1                            0         0                    00000000
+  \u_dpd.c5_i2                            0         0                    00000000
+  \u_dpd.c5_q0                            0         0                    00000000
+  \u_dpd.c5_q1                            0         0                    00000000
+  \u_dpd.c5_q2                            0         0                    00000000
+  \u_dpd.cap4                             0         0                           0
+  \u_dpd.cap9                             0         0                           0
+  \u_dpd.cin_i                            0         0                           0
+  \u_dpd.cs_n_sync                        0         0                          00
+  \u_dpd.dli0                             0         0                    00000000
+  \u_dpd.dli1                             0         0                    00000000
+  \u_dpd.dlq0                             0         0                    00000000
+  \u_dpd.dlq1                             0         0                    00000000
+  \u_dpd.dlr0                             0         0                    00000000
+  \u_dpd.dlr1                             0         0                    00000000
+  \u_dpd.do_ai                            0         0                           0
+  \u_dpd.do_aq                            0         0                           0
+  \u_dpd.do_i                             0         0                           0
+  \u_dpd.flush_pulse                      0         0                           0
+  \u_dpd.g0i                              0         0                000000000000
+  \u_dpd.g0q                              0         0                000000000000
+  \u_dpd.g1i                              0         0                000000000000
+  \u_dpd.g2i                              0         0                000000000000
+  \u_dpd.g2q                              0         0                000000000000
+  \u_dpd.h40_r                            0         0                        0000
+  \u_dpd.h41_r                            0         0                        0000
+  \u_dpd.h42_r                            0         0                        0000
+  \u_dpd.hold_r                           0         0                    00000000
+  \u_dpd.lo0_r                            0         0               0000000000000
+  \u_dpd.lo1_r                            0         0               0000000000000
+  \u_dpd.lo2_r                            0         0               0000000000000
+  \u_dpd.opa_i                            0         0    000000000000000000000000
+  \u_dpd.opa_q                            0         0    000000000000000000000000
+  \u_dpd.out_is_q_r                       0         0                           0
+  \u_dpd.out_valid_r                      0         0                           0
+  \u_dpd.p0a                              0         0              00000000000000
+  \u_dpd.p1a                              0         0              00000000000000
+  \u_dpd.p2a                              0         0              00000000000000
+  \u_dpd.pend                             0         0                           0
+  \u_dpd.pend_q                           0         0                           0
+  \u_dpd.prod0                          112        70        00000000000001110000
+  \u_dpd.prod1                       266064     40f50        01000000111101010000
+  \u_dpd.prod2                        51339      c88b        00001100100010001011
+  \u_dpd.q2_hold                          0         0                    00000000
+  \u_dpd.q2_m2d                           0         0                    00000000
+  \u_dpd.r2reg                            0         0                    00000000
+  \u_dpd.reg_dpd_en                       1         1                           1
+  \u_dpd.reg_out_shift                    0         0                          00
+  \u_dpd.reg_residual_mode                0         0                           0
+  \u_dpd.res16_r                          0         0                           0
+  \u_dpd.res17_r                          0         0                           0
+  \u_dpd.rs0                              0         0                           0
+  \u_dpd.rs1                              0         0                           0
+  \u_dpd.rs2                              0         0                           0
+  \u_dpd.rst_ff                           0         0                           0
+  \u_dpd.rst_s                            1         1                           1
+  \u_dpd.sclk_sync                        0         0                         000
+  \u_dpd.sel_r                            2         2                          10
+  \u_dpd.sg0_r                            0         0                           0
+  \u_dpd.sg1_r                            0         0                           0
+  \u_dpd.sg2_r                            0         0                           0
+  \u_dpd.sh0                              0         0                          00
+  \u_dpd.sh1                              0         0                          00
+  \u_dpd.sh16_r                           0         0                          00
+  \u_dpd.sh17_r                           0         0                          00
+  \u_dpd.sh2                              0         0                          00
+  \u_dpd.slice_r                          0         0                000000000000
+  \u_dpd.spi_bit_cnt                      0         0                        0000
+  \u_dpd.spi_rw                           0         0                           0
+  \u_dpd.spi_shift_out                    0         0                    00000000
+  \u_dpd.st1                              0         0                           0
+  \u_dpd.st10                             0         0                           0
+  \u_dpd.st11                             0         0                           0
+  \u_dpd.st13                             0         0                           0
+  \u_dpd.st16_a                           0         0                           0
+  \u_dpd.st5                              0         0                           0
+  \u_dpd.st6                              0         0                           0
+  \u_dpd.st7                              0         0                           0
+  \u_dpd.st_p                             0         0            0000000000000000
+  \u_dpd.t00                           1024       400                010000000000
+  \u_dpd.t10                            200        c8                000011001000
+  \u_dpd.t20                           1024       400                010000000000
+  \u_dpd.x2_hold                          0         0                    00000000
+  \u_dpd.xi0                              0         0                    00000000
+  \u_dpd.xi1                              0         0                    00000000
+  \u_dpd.xi10_r                           0         0                    00000000
+  \u_dpd.xi11_r                           0         0                    00000000
+  \u_dpd.xi2                              0         0                    00000000
+  \u_dpd.xi_hold                          0         0                    00000000
+  \u_dpd.xq0                              0         0                    00000000
+  \u_dpd.xq1                              0         0                    00000000
+  \u_dpd.xq10_r                           0         0                    00000000
+  \u_dpd.xq11_r                           0         0                    00000000
+  \u_dpd.xq2                              0         0                    00000000
+  \u_dpd.y_by                             1         1                           1
+  \u_dpd.y_res                            0         0                           0
+  \u_dpd.y_sh                             0         0                          00
+  \u_dpd.y_vi                             0         0                           0
+  \u_dpd.y_vq                             0         0                           0
+  \u_dpd.y_x                              0         0                    00000000
+  \ui_in                                255        ff                    11111111
+  \uio_in                                 6         6                    00000110
+  \uio_out_gate                           0         0                    00000000
+  \uio_out_gold                           0         0                    00000000
+  \uo_out_gate                            0         0                    00000000
+  \uo_out_gold                            0         0                    00000000
+
+End of script. Logfile hash: 4023801f0a, CPU: user 6.91s system 0.55s, MEM: 299.93 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 63% 4x sat (3 sec), 29% 2x read_rtlil (1 sec), ...
