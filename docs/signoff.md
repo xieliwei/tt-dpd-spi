@@ -2,7 +2,7 @@
 
 The Verilog is the source synthesized for `option_6tile_p`, plus one Verilator `DECLFILENAME` waiver comment at the top of each source file. The GDS is a new route of this RTL (`src/runs/signoff_3x2d`). It is not the old 20 ns GDS and it is not `signoff_3x2b`.
 
-This route is not sign-off. Max-slew at `max_ss_125C_3v00` is still 146 violations. The last `equiv_status` is the seq-8 run: 579 proved / 554 unproved. A seq-36 induct hit its 30 minute bound during induction step 19 and did not print a new count. The numbers below are the logs, not a claim that those two checks passed.
+This route is not sign-off. Max-slew at `max_ss_125C_3v00` is still 146 violations, and every one of those slews is inside the ss liberty index. The full-chip `equiv_status` is still the seq-8 run: 579 proved / 554 unproved. A seq-36 induct hit its 30 minute bound during induction step 19 and did not print a new count. The register-cut clouds are 0/39 (adder low halves), 0/19 (`y_rnd` bits 5..23), and 0/54 (polynomial high slices). The numbers below are the logs.
 
 ## Clock
 
@@ -10,7 +10,9 @@ Sign-off clock is still **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `i
 
 The post-route STA that produced +2.656 ns setup used `src/signoff_30.sdc`. On the worst setup path at `max_ss_125C_3v00` the capture edge is 30.000 ns and the data required time is 33.775 ns (`56-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt`, slack 2.655725 ns, data arrival 31.119 ns). `clock.rpt` in that corner reports `period_min` 27.34 ns and fmax 36.57 MHz. That fmax is the zero-slack number. Do not tell the host to run at 36.57 MHz.
 
-146 pins at that corner still have a transition above the 3 ns `set_max_transition` limit, worst 6.609 ns on `_08746_/A2`. The ss liberty `input_net_transition` index runs from 0.02 ns to 15.6 ns, `slew_derate_from_library` is 0.5, and the slew thresholds are 30% and 70%. The reported 6.609 ns is below 15.6 ns and below the derated 7.8 ns, so that edge is inside the characterized index. The 3 ns design rule is still violated on 146 pins. That is not a short leftover list, and it is not a clean slew sign-off. The table below is what OpenSTA printed.
+`checks.rpt` for `max_ss_125C_3v00` lists **146** max-slew violations of the 3 ns `set_max_transition` limit. The worst is **6.608873 ns** on `_08746_/A2` (limit 3.000000, slack -3.608873). The smallest of the 146 is 3.008468 ns, on `_08237_/ZN`, `_08239_/A2`, and `_09532_/A1`. Every violated slew parsed from that section is between those two values.
+
+The ss liberty is `gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib` (`time_unit : 1ns`). `slew_derate_from_library` is 0.5. Rise and fall slew thresholds are 30% and 70%. The four `lu_table_template` headers use a placeholder `index_1` of 1..10. The cell tables override it: 22450 `index_1` lines are exactly `0.02, 0.1275, 0.505, 1.226, 2.349, 3.925, 5.998, 8.61, 11.8, 15.6` nanoseconds on `input_net_transition`. The other 6 `index_1` lines are those template placeholders. 6.608873 ns is below 15.6 ns and below the derated end of that axis, 7.8 ns. All 146 violating slews are inside both bounds. None is past the index. The max_ss setup slack in `ws.max.rpt` is 2.6557246042859717 ns and the max_ff hold slack in `ws.min.rpt` is 0.40144533278325484 ns. Those are in-table lookups. The 146 count is the 3 ns rule, a listed leftover. The table below is what OpenSTA printed.
 
 Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive, then `repair_design` after global route with a 40% slew margin and a 30% capacitance margin. `src/runs/signoff_3x2d/final/sdc/tt_um_xieliwei_microdpd.sdc` is still that 20 ns constraint. Do not present that file as the sign-off clock. The nine-corner numbers below are the STA that read `signoff_30.sdc`.
 
@@ -38,7 +40,7 @@ Worst setup is +2.656 ns at `max_ss_125C_3v00`. Worst hold is +0.401 ns at `max_
 
 ## Slew, capacitance, fanout
 
-At `max_ss_125C_3v00`, `checks.rpt` reports **146 max-slew violations**, **0 max-fanout violations**, and **1 max-cap violation**. The worst data slew is 6.609 ns on `_08746_/A2` against the 3 ns limit. The one capacitance violation is `fanout576/Z` at 0.297 pF against the 0.200 pF limit. It is a signal buffer, not the clock root.
+At `max_ss_125C_3v00`, `checks.rpt` reports **146 max-slew violations**, **0 max-fanout violations**, and **1 max-cap violation**. The worst data slew is 6.608873 ns on `_08746_/A2` against the 3 ns limit. The one capacitance violation is `fanout576/Z` at 0.297 pF against the 0.200 pF limit. It is a signal buffer, not the clock root.
 
 Slew counts at the other corners: nom_tt 2, nom_ss 57, nom_ff 0, min_tt 0, min_ss 25, min_ff 0, max_tt 4, max_ff 0. Fanout is 0 at `max_ss`. Capacitance is 1 at every corner in that report.
 
@@ -79,6 +81,14 @@ Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `ou
 A full register write is 16 counted SCLK rises. With `rst_ff`/`rst_s` and the two-flop CS synchronizer, the 16th rise is cycle 32 when SCLK toggles every cycle. `equiv_induct -seq 36` was run on the same `signoff_3x2d` netlist with a 30 minute bound (`results/formal/equiv_signoff.log`, exit 124). The base case from the zero initial state existed through step 19. The induction step failed at every completed depth through step 18. The process was killed while proving induction step 19, before `equiv_status`. There is no new proved/unproved count.
 
 An output-port proof, not a full-state proof, is `formal/equiv_outputs.ys`. It builds a miter whose `trigger` is 1 when `uo_out`, `uio_out`, or `uio_oe` differ, and runs `sat -tempinduct-baseonly -maxsteps 96 -set-init-zero -prove trigger 0`. `results/formal/equiv_outputs.log` proves the base case through length 42 and was killed by a 25 minute bound while solving length 43 (exit 124). Length 42 covers one 16-bit SPI write. It does not cover a second write. No `$equiv` status was produced, and this is not a claim that equivalence passed.
+
+The combinational clouds were checked separately, by cutting equal-width register Q wires to tied free inputs (`formal/cut_expose.ys`, `expose -input`) and running `equiv_simple` with a 20 minute bound (`scripts/run_equiv_clouds.sh`). `dffq_reg.v` is still a real reg with power-on 0, and `setundef -zero -undriven -init` runs before the cut, so the nets are not `1'x`. The init attribute is cleared on the cut so the tied Q is a free value. Six gate vectors are narrower than the RTL and were left as flops: `opb_i` and `opb_q` (24 vs 20), `spi_shift_in` (8 vs 7), `t01`, `t11`, and `t21` (12 vs 11). `mosi_sync` stays internal because bit 1 is also `mosi_s`. A cloud passes only when its unproved `$equiv` count is 0. None of these did. Each Yosys run finished in about a minute with counterexamples, not the 20 minute timeout.
+
+Adder low halves (`results/formal/equiv_addlo.log`): **0 proved, 39 unproved**. The cells are `\u_dpd.lo0 [0]` through `[12]`, `\u_dpd.lo1 [0]` through `[12]`, and `\u_dpd.lo2 [0]` through `[12]`. `prod0`, `prod1`, `prod2`, `c0_r`, `c1_r`, and `c2_r` are in the tied-input set.
+
+`y_rnd` (`results/formal/equiv_yrnd.log`): **0 proved, 19 unproved**. Gate flops exist for bits 5 through 23 only. The cells are `\ns_y5` through `\ns_y23`. Gold is `pack_round` result bits 5 through 23, which is the data input of the RTL `$sdffe`. Gate is the D pin of `dffq` `_10743_` through `_10761_`. Bits 0 through 4 are absent on the gate, so they are not `$equiv` cells.
+
+Polynomial high slices (`results/formal/equiv_poly.log`): **0 proved, 54 unproved**. The cells are `\u_dpd.u_p0b.hi0 [0]` through `[8]`, `\u_dpd.u_p0b.hi1 [0]` through `[8]`, and the same two slices on `u_p1b` and `u_p2b`. The script also selected `p0a_w`, `p0b_w`, `p1a_w`, `p1b_w`, `p2a_w`, `p2b_w`, `pr0_w`, `pr1_w`, and `pr2_w`. Those names did not become `$equiv` cells. The full-chip miter is still the seq-8 result, 579 proved and 554 unproved. The chip is not a sign-off.
 
 ## What the host programs
 
