@@ -1,0 +1,37 @@
+# Overlap of vectors the gate kept shorter than the RTL. The extra
+# RTL-only bits stay on the gold flop and are not ports. mosi_sync
+# stays internal (bit 1 is also mosi_s).
+add -input \ov_opb_i 20
+connect -set u_dpd.opb_i[19:0] \ov_opb_i
+add -input \ov_opb_q 20
+connect -set u_dpd.opb_q[19:0] \ov_opb_q
+add -input \ov_spi_shift_in 7
+connect -set u_dpd.spi_shift_in[6:0] \ov_spi_shift_in
+add -input \ov_t01 11
+connect -set u_dpd.t01[10:0] \ov_t01
+add -input \ov_t11 11
+connect -set u_dpd.t11[10:0] \ov_t11
+add -input \ov_t21 11
+connect -set u_dpd.t21[10:0] \ov_t21
+
+# Product sums. Gold p*a_w is 14 bits and p*b_w / pr*_w are 20 bits.
+# The gate wires of the same names are [11:0]. Compare those 12 bits.
+# Gold bits above [11] are not ports.
+add -output \ov_p0a_w 12
+connect -set \ov_p0a_w u_dpd.p0a_w[11:0]
+add -output \ov_p0b_w 12
+connect -set \ov_p0b_w u_dpd.p0b_w[11:0]
+add -output \ov_p1a_w 12
+connect -set \ov_p1a_w u_dpd.p1a_w[11:0]
+add -output \ov_p1b_w 12
+connect -set \ov_p1b_w u_dpd.p1b_w[11:0]
+add -output \ov_p2a_w 12
+connect -set \ov_p2a_w u_dpd.p2a_w[11:0]
+add -output \ov_p2b_w 12
+connect -set \ov_p2b_w u_dpd.p2b_w[11:0]
+add -output \ov_pr0_w 12
+connect -set \ov_pr0_w u_dpd.pr0_w[11:0]
+add -output \ov_pr1_w 12
+connect -set \ov_pr1_w u_dpd.pr1_w[11:0]
+add -output \ov_pr2_w 12
+connect -set \ov_pr2_w u_dpd.pr2_w[11:0]

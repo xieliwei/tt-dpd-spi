@@ -1,5 +1,5 @@
-# Next-state of y_rnd bits 5..23. Bits 4:0 are not in the gate netlist.
-# Each ns_yN port is that bit's data cone, cut off the surrounding registers.
+# Full next-state of y_rnd bits 5..23, enable and reset included.
+# Bits 4:0 are not in the gate netlist and are not ports.
 script formal/equiv_cut_build.ys
 select -set cloud w:*ns_y* %x:+$equiv
 select -assert-min 1 @cloud

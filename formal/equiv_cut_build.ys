@@ -1,8 +1,9 @@
 # Cut shared register wires, then build the equiv module.
 # dffq_reg.v is a real reg with initial Q = 0. setundef -zero -undriven -init
-# runs before the cut so nothing is left 1'x. cut_expose.ys then turns each
-# shared Q into a tied input, and drops the init attribute so that input is
-# a free value rather than the constant 0.
+# runs before the cut so nothing is left 1'x. dffunmap folds enable and
+# reset into the flop D. cut_overlap.ys ties the low bits of the shorter
+# gate vectors and exports the 12-bit product overlap. cut_expose.ys turns
+# each equal-width Q into a tied input and drops init so that input is free.
 read_verilog -sv src/add12.v
 read_verilog -sv src/gain12.v
 read_verilog -sv src/dpd_s12.v
@@ -15,6 +16,8 @@ opt -full
 memory
 opt -full
 setundef -zero -undriven -init
+dffunmap
+script formal/cut_overlap.ys
 script formal/cut_ns_gold.ys
 script formal/cut_expose.ys
 rename tt_um_xieliwei_microdpd gold
@@ -31,6 +34,8 @@ proc
 flatten
 opt -full
 setundef -zero -undriven -init
+dffunmap
+script formal/cut_overlap.ys
 script formal/cut_ns_gate.ys
 script formal/cut_expose.ys
 rename tt_um_xieliwei_microdpd gate
