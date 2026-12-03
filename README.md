@@ -1,39 +1,25 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/wokwi_test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# MicroDPD backup, 4x2
 
-# Tiny Tapeout Wokwi Project Template
+This branch is the backup tile. It is not the design that will be ordered. The paid tile is the 3x2 submission. The gain of this 4x2 over that 3x2 was too small to pay for.
 
-- [Read the documentation for project](docs/info.md)
+The RTL is the source that was synthesized for `option_50mhz_f`. Later edits of that file timed worse and are not on this branch. The sign-off clock is **37.037 MHz** (`CLOCK_PERIOD` 27 ns). This part does not meet 50 MHz. 39.8 MHz was only the zero-slack edge of the old 20 ns run, with no margin.
 
-## What is Tiny Tapeout?
+Initiation interval is 8 clocks. At 37.037 MHz that is **4.630 complex Msps**.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Pins
 
-To learn more and get started, visit https://tinytapeout.com.
+`CLOCK_PORT` is `clk`.
 
-## Wokwi Projects
+| Port | Contract |
+|---|---|
+| `ui_in[7:0]` | signed sample byte |
+| `uo_out[7:0]` | signed result byte |
+| `uio_oe` | `8'b1100_0000` |
+| `uio_in[5:0]` | `{mosi, sclk, cs_n, bypass, in_is_q, in_valid}` |
+| `uio_out[7:6]` | `{out_is_q / spi_miso, out_valid}` |
 
-Edit the [info.yaml](info.yaml) and change the `wokwi_id` to the ID of your Wokwi project. You can find the ID in the URL of your project, it's the big number after `wokwi.com/projects/`.
+Reset clears bypass, every coefficient, and the output shift. Coefficients, residual versus standalone, and the shift are SPI registers. Nothing in the netlist is a trained coefficient.
 
-The GitHub action will automatically fetch the digital netlist from Wokwi and build the ASIC files.
+The fixed-point model is `models/clean50_golden.py`. Cocotb checks it, including `(64, 0)` with `c3 = 64` becoming `(80, 0)`, and `c3 = 0` returning `(64, 0)`.
 
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Sign-off numbers from the LibreLane run are in `docs/backup_4x2.md`.

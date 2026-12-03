@@ -1,0 +1,33 @@
+read_verilog -sv src/add12.v
+read_verilog -sv src/gain12.v
+read_verilog -sv src/dpd_s12.v
+read_verilog -sv src/project.v
+hierarchy -top tt_um_xieliwei_microdpd
+setattr -mod -unset keep_hierarchy
+flatten
+proc
+opt -full
+memory
+opt -full
+setattr -set init 1'b0 t:$dff t:$dffe t:$adff t:$adffe t:$sdff t:$sdffe t:$dffsr t:$dlatch
+rename tt_um_xieliwei_microdpd gold
+design -stash gold
+
+read_verilog -D FUNCTIONAL results/formal/gf180_functional.v
+read_verilog -sv src/runs/signoff_place20/final/nl/tt_um_xieliwei_microdpd.nl.v
+hierarchy -top tt_um_xieliwei_microdpd
+proc
+flatten
+opt -full
+rename tt_um_xieliwei_microdpd gate
+design -copy-from gold gold
+equiv_make gold gate equiv
+hierarchy -top equiv
+flatten
+opt -full
+equiv_simple
+equiv_induct
+equiv_simple
+equiv_induct
+equiv_status
+sat -set-init-zero -seq 4 -prove \u_dpd.rst_ff_gold \u_dpd.rst_ff_gate
