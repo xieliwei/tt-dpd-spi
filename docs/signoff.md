@@ -1,50 +1,60 @@
 # 3x2 sign-off
 
-The Verilog is the source synthesized for `option_6tile_p`, plus one Verilator `DECLFILENAME` waiver comment at the top of each source file. Yosys recorded that source as the combo `always` at line 77, the `gsat` calls at 284–286, the `pack_round` call at 344, the clocked `always` at 400, and `sat8_16(st_p)` at 665. The GDS is a new route of this RTL (`src/runs/signoff_3x2b`). It is not the old 20 ns GDS.
+The Verilog is the source synthesized for `option_6tile_p`, plus one Verilator `DECLFILENAME` waiver comment at the top of each source file. The GDS is a new route of this RTL (`src/runs/signoff_3x2d`). It is not the old 20 ns GDS and it is not `signoff_3x2b`.
+
+This route is not sign-off. Max-slew at `max_ss_125C_3v00` is still 146 violations, and equivalence is 579 proved / 554 unproved. The numbers below are the logs from this route, not a claim that those two checks passed.
 
 ## Clock
 
-Sign-off clock is **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `info.yaml` `clock_hz` 33333333). The operating clock stays 30 ns / 33333333 Hz. At Q-to-Q spacing 8 the complex sample rate is **4.167 Msps**, above the 4.0 complex Msps radio slot.
+Sign-off clock is still **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `info.yaml` `clock_hz` 33333333). At Q-to-Q spacing 8 the complex sample rate is **4.167 Msps**, above the 4.0 complex Msps radio slot. The 30 ns period still has worst setup +2.656 ns and worst hold +0.401 ns, both above the +1.0 ns / +0.3 ns bar. The clock was not slowed. 50 MHz is not claimed. 66 MHz is not a target.
 
-Any clock at or below this signed-off clock is legal. Slower clocks keep hold and add setup margin. The post-route STA that produced +2.474 ns setup used `src/signoff_30.sdc`. On the worst setup path at `max_ss_125C_3v00` the capture edge is 30.000 ns and the data required time is 33.063 ns (`55-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt`, slack 2.473932 ns). `clock.rpt` in that corner reports `period_min` 27.53 ns and fmax 36.33 MHz. That fmax is the zero-slack number. Do not tell the host to run at 36.33 MHz. 50 MHz is not claimed. 66 MHz is not a target.
+The post-route STA that produced +2.656 ns setup used `src/signoff_30.sdc`. On the worst setup path at `max_ss_125C_3v00` the capture edge is 30.000 ns and the data required time is 33.775 ns (`56-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt`, slack 2.655725 ns, data arrival 31.119 ns). `clock.rpt` in that corner reports `period_min` 27.34 ns and fmax 36.57 MHz. That fmax is the zero-slack number. Do not tell the host to run at 36.57 MHz.
 
-Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive. `src/runs/signoff_3x2b/final/sdc/tt_um_xieliwei_microdpd.sdc` is still that 20 ns constraint (`create_clock` period 20.0000). Do not present that file as the sign-off clock. The nine-corner numbers below are the STA that read `signoff_30.sdc`, not a reading of `final/sdc` and not a 20 ns extrapolation.
+146 pins at that corner still have a transition above the 3 ns `set_max_transition` limit, worst 6.609 ns. Those edges are outside the liberty table, so the slack on paths through them is not a liberty-table result. The table below is what OpenSTA printed. It is not a clean slew sign-off.
+
+Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive, then `repair_design` after global route with a 40% slew margin and a 30% capacitance margin. `src/runs/signoff_3x2d/final/sdc/tt_um_xieliwei_microdpd.sdc` is still that 20 ns constraint. Do not present that file as the sign-off clock. The nine-corner numbers below are the STA that read `signoff_30.sdc`.
+
+A 60% post-route slew margin grew the cell area 44.7% and detailed placement failed (`DPL-0036`). A 100 µm max-wire-length repair and a 1.7× max-corner wire capacitance both ran for tens of minutes at one core without producing a new GDS and were stopped. The placed result is the 40% margin route.
 
 Initiation interval is not a register. A complex sample is accepted on the Q strobe. Legal Q-to-Q spacing is exactly 8 clocks, or 12 clocks or more. Spacing 7, 9, 10, and 11 is accepted by the RTL and then the shared issue OR mixes two operands. Spacing of 6 or less in a steady stream drops samples. There is no backpressure flag. Six idle clocks between Q and the next I is spacing 8 and is legal. Seven, eight, or nine idle clocks are spacing 9, 10, 11 and are illegal. Ten or more idle clocks are legal. The host keeps SPI and the sample bus synchronous to `clk`.
 
 ## Nine corners
 
-Library `gf180mcu_fd_sc_mcu7t5v0`, 3.3 V. Setup and hold worst slack in nanoseconds, from `55-openroad-stapostpnr/summary.rpt`. Every setup slack is above +1.0 ns. Every hold slack is above +0.3 ns. Violation counts are 0.
+Library `gf180mcu_fd_sc_mcu7t5v0`, 3.3 V. Setup and hold worst slack in nanoseconds, from `src/runs/signoff_3x2d/56-openroad-stapostpnr`. Every setup slack is above +1.0 ns. Every hold slack is above +0.3 ns. Setup and hold violation counts are 0.
 
 | Corner | Hold | Setup |
 | --- | ---: | ---: |
-| nom_tt_025C_3v30 | 0.925 | 15.179 |
-| nom_ss_125C_3v00 | 2.130 | 3.719 |
-| nom_ff_n40C_3v60 | 0.413 | 18.743 |
-| min_tt_025C_3v30 | 0.920 | 15.424 |
-| min_ss_125C_3v00 | 2.121 | 4.762 |
-| min_ff_n40C_3v60 | 0.410 | 18.890 |
-| max_tt_025C_3v30 | 0.930 | 14.889 |
-| max_ss_125C_3v00 | 2.141 | 2.474 |
-| max_ff_n40C_3v60 | 0.417 | 18.570 |
+| nom_tt_025C_3v30 | 0.916 | 15.248 |
+| nom_ss_125C_3v00 | 2.128 | 3.751 |
+| nom_ff_n40C_3v60 | 0.403 | 18.784 |
+| min_tt_025C_3v30 | 0.919 | 15.519 |
+| min_ss_125C_3v00 | 2.132 | 4.671 |
+| min_ff_n40C_3v60 | 0.404 | 18.946 |
+| max_tt_025C_3v30 | 0.914 | 14.924 |
+| max_ss_125C_3v00 | 2.027 | 2.656 |
+| max_ff_n40C_3v60 | 0.401 | 18.590 |
 
-Worst setup is +2.474 ns at `max_ss_125C_3v00`. Worst hold is +0.410 ns at `min_ff_n40C_3v60`. Setup and hold violation counts are 0 at every corner above. Those checks are clean at the 30 ns sign-off clock.
+Worst setup is +2.656 ns at `max_ss_125C_3v00`. Worst hold is +0.401 ns at `max_ff_n40C_3v60`.
 
-## Residual timing risk
+## Slew, capacitance, fanout
 
-Max-slew, max-capacitance, and max-fanout are not clean, and no new place-and-route was run to chase them. At `max_ss_125C_3v00`, `checks.rpt` reports 2208 max-slew violations, 57 max-fanout violations, and 3 max-cap violations. The worst data slew is 10.998 ns on `_09995_/D` against the 3 ns limit. That slew is outside the liberty table. Setup and hold are clean at 30 ns. Slew is the remaining hot-corner risk.
+At `max_ss_125C_3v00`, `checks.rpt` reports **146 max-slew violations**, **0 max-fanout violations**, and **1 max-cap violation**. The worst data slew is 6.609 ns on `_08746_/A2` against the 3 ns limit. The one capacitance violation is `fanout576/Z` at 0.297 pF against the 0.200 pF limit. It is a signal buffer, not the clock root.
+
+Slew counts at the other corners: nom_tt 2, nom_ss 57, nom_ff 0, min_tt 0, min_ss 25, min_ff 0, max_tt 4, max_ff 0. Fanout is 0 at `max_ss`. Capacitance is 1 at every corner in that report.
+
+`signoff_3x2b` had 2208 max-slew, 57 max-fanout, and 3 max-cap at this corner. This route cleared fanout (CTS sink clusters of 10) and cut the slew count. It did not reach 0.
 
 ## Physical
 
-On `signoff_3x2b`: routing DRC 0 (`route__drc_errors`), Magic DRC 0 (`magic__drc_error__count`), LVS `Circuits match uniquely` and `design__lvs_error__count` 0, antenna violating nets and pins 0. KLayout DRC did not run: `KLAYOUT_DRC_RUNSET` is null and `65-klayout-drc/runtime.txt` is 0.009 s with no DRC report.
+On `signoff_3x2d`: routing DRC 0 (`route__drc_errors`), Magic DRC 0 (`magic__drc_error__count`), LVS `design__lvs_error__count` 0, antenna violating nets and pins 0. KLayout DRC did not run: the same null runset as `signoff_3x2b`.
 
 ## Logic
 
-Cocotb versus `models/mp_dpd_golden.py` (M=3, no fifth-order term, `FRAC_BITS=2`): 4/4 PASS on the RTL and 4/4 PASS gate-level. `make GATES=yes` simulates `test/gate_level_netlist.v`, the same netlist as `src/runs/signoff_3x2b/final/nl/tt_um_xieliwei_microdpd.nl.v`, with the PDK primitives, cell models, and `-DFUNCTIONAL`. The suite keeps the spacing-16 tests and the spacing-8 standalone test. It also checks residual mode at Q-to-Q spacing 8 for output shift 0 and shift 3, bit-exact on both I and Q, on samples other than `(64,0)`. Reset CTRL and the coefficient bytes read 0. With DPD enabled in standalone mode, `c3_i[0]=64` maps (64,0) to (80,0), and `c3_i[0]=0` returns (64,0).
+Cocotb versus `models/mp_dpd_golden.py` (M=3, no fifth-order term, `FRAC_BITS=2`): 4/4 PASS on the RTL and 4/4 PASS gate-level on this netlist. `make GATES=yes` simulates `test/gate_level_netlist.v`, copied from `src/runs/signoff_3x2d/final/nl/tt_um_xieliwei_microdpd.nl.v`, with the PDK primitives, cell models, and `-DFUNCTIONAL`. The suite keeps the spacing-16 tests and the spacing-8 standalone test. It also checks residual mode at Q-to-Q spacing 8 for output shift 0 and shift 3, bit-exact on both I and Q, on samples other than `(64,0)`. Reset CTRL and the coefficient bytes read 0. With DPD enabled in standalone mode, `c3_i[0]=64` maps (64,0) to (80,0), and `c3_i[0]=0` returns (64,0).
 
-Yosys `sat -prove-asserts` on the committed RTL, all `SUCCESS` (no model found): bypass (`formal/prove_byp_s12.ys`), saturation of (127,127) (`formal/prove_sat_s12.ys`), and two SPI coefficient sets (`formal/prove_two_s12.ys`). The cycle counters reach the asserts, so the proofs are not vacuous.
+Yosys `sat -prove-asserts` on the committed RTL was not re-run. The RTL schedule was not edited.
 
-Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` (`formal/dffq_reg.v`). `equiv_simple` alone, saved in `results/formal/equiv_signoff.log`, reports 2 proved and 51 unproved `$equiv` cells. The unproved gate sides are flop Q pins such as `\_09779_.Q_gate` for `reg_dpd_en`, not `1'x`. One `equiv_induct` (default `-seq 4`) on that same real-Q script proved 15 more of those cells. `equiv_status` in `results/formal/equiv_induct.log` then reports 17 proved and 36 unproved. That run did not close. `results/formal/equiv_rstff.log` is a separate reset-flop experiment and still ends at 38 proved and 15 unproved. Gate-level cocotb on the unmodified netlist is the functional evidence.
+Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` and `initial Q = 0` (`formal/dffq_reg.v`). `rst_ff` is that same cell: while `rst_n` is low its D is `rst_slow` (`rst_n` through six inversions), so the reset value is 0. Escaped gate bits are rewritten to vectors by `formal/split_nl_bits.py` before the compare. `results/formal/equiv_signoff.log` is one `equiv_induct -seq 8` on `signoff_3x2d`. `equiv_status` reports **579 proved and 554 unproved** `$equiv` cells. No unproved gate side is `1'x`. The unproved gold names are the datapath (`acc_i`, `acc_q`, `opa_*`, `br*`, `g*`, adder `hi*`, `st_p`, `out_data_r`), the coefficient bytes, `spi_shift_out`, `reg_out_shift`, and `uio_out[7]`. The full list is in that log. Gate-level cocotb on the unmodified netlist is the functional evidence.
 
 ## What the host programs
 

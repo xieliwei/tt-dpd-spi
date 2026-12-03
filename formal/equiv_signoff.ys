@@ -1,7 +1,10 @@
-# Equivalence of the committed RTL to the post-route netlist.
-# Combo cells use the rewritten GF180 functional models. The three DFF
-# cells in this netlist (dffq_1/2/4) are replaced by modules whose Q is a
-# real register. A UDP Q left at 1'x is not accepted.
+# Equivalence of the committed RTL to the post-route netlist in formal/nl_bits.v.
+# Combo cells use the GF180 functional models. dffq Q is a real reg with
+# power-on 0, matching setundef -zero -init on the RTL. rst_ff is the same
+# cell: while rst_n is held low its D is rst_slow (rst_n through six
+# inversions), so its reset value is 0.
+# Generate formal/nl_bits.v with formal/split_nl_bits.py so escaped
+# gate bits (\name[i]) become vectors (\name [i]) and pair with the RTL.
 read_verilog -sv src/add12.v
 read_verilog -sv src/gain12.v
 read_verilog -sv src/dpd_s12.v
@@ -13,8 +16,9 @@ proc
 opt -full
 memory
 opt -full
-setundef -zero
+setundef -zero -undriven -init
 clk2fflogic
+setundef -zero -undriven
 opt -full
 rename tt_um_xieliwei_microdpd gold
 design -stash gold
@@ -24,13 +28,14 @@ rename gf180mcu_fd_sc_mcu7t5v0__dffq_1 gf180mcu_fd_sc_mcu7t5v0__dffq_1_udp
 rename gf180mcu_fd_sc_mcu7t5v0__dffq_2 gf180mcu_fd_sc_mcu7t5v0__dffq_2_udp
 rename gf180mcu_fd_sc_mcu7t5v0__dffq_4 gf180mcu_fd_sc_mcu7t5v0__dffq_4_udp
 read_verilog formal/dffq_reg.v
-read_verilog -sv src/runs/signoff_3x2b/final/nl/tt_um_xieliwei_microdpd.nl.v
+read_verilog -sv formal/nl_bits.v
 hierarchy -top tt_um_xieliwei_microdpd
 proc
 flatten
 opt -full
-setundef -zero
+setundef -zero -undriven -init
 clk2fflogic
+setundef -zero -undriven
 opt -full
 stat
 rename tt_um_xieliwei_microdpd gate
@@ -39,5 +44,7 @@ equiv_make gold gate equiv
 hierarchy -top equiv
 flatten
 opt -full
+equiv_simple
+equiv_induct -seq 8
 equiv_simple
 equiv_status -assert

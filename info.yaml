@@ -3,7 +3,7 @@ project:
   title:        "MicroDPD 3x2"
   author:       "LihWei Xie"
   discord:      ""
-  description:  "II=8 memory-polynomial DPD. Signed off at 30 ns (33.333 MHz, 4.167 complex Msps) on gf180mcuD 3.3 V. Does not close 50 MHz."
+  description:  "II=8 memory-polynomial DPD. Timed at 30 ns (33.333 MHz, 4.167 complex Msps) on gf180mcuD 3.3 V. Setup and hold meet the margin. Max-slew at ss is not clean. Does not close 50 MHz."
   language:     "Verilog"
   clock_hz:     33333333
   tiles:        "3x2"
