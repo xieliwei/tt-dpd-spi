@@ -80,6 +80,41 @@ jobs:
         shell: bash
         run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
 
+      # Cell pins and the 3x2 DEF rails are VDD/VSS. Shuttle precheck
+      # requires the macro power pins to be named VPWR and VGND.
+      - name: Rename macro power pins for precheck
+        shell: bash
+        run: |
+          python - << 'PY'
+          from pathlib import Path
+          sub = Path("tt_submission")
+          for lef in sub.glob("*.lef"):
+              text = lef.read_text()
+              text = text.replace("PIN VDD\n", "PIN VPWR\n").replace("END VDD\n", "END VPWR\n")
+              text = text.replace("PIN VSS\n", "PIN VGND\n").replace("END VSS\n", "END VGND\n")
+              lef.write_text(text)
+              print("lef", lef)
+          for verilog in list(sub.glob("*.v")) + list(sub.glob("*.pnl.v")):
+              text = verilog.read_text()
+              text = text.replace("inout VDD;", "inout VPWR;")
+              text = text.replace("inout VSS;", "inout VGND;")
+              text = text.replace(".VDD(VDD)", ".VDD(VPWR)")
+              text = text.replace(".VSS(VSS)", ".VSS(VGND)")
+              text = text.replace("\n    VDD,\n", "\n    VPWR,\n").replace("\n    VSS,\n", "\n    VGND,\n")
+              verilog.write_text(text)
+              print("verilog", verilog, "VPWR", "VPWR" in text, "VGND", "VGND" in text)
+          PY
+
+      - name: Render PNG from GDS
+        shell: bash
+        run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING: Failed to render PNG preview from GDS; error $?"'
+
+      - name: Upload gds_render artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          path: gds_render.png
+
       - name: Publish tt_submission artifact
         uses: actions/upload-artifact@v7
         with:
