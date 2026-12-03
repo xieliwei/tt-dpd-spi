@@ -49,8 +49,16 @@ hierarchy -top miter
 setundef -zero -undriven
 portlist
 
-log CYCLE0
-sat -seq 1 -set-init-zero -timeout 500 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
+# Cycle 0 is SAT step 1 and cycle 1 is SAT step 2. Both already passed
+# (results/formal/pin_trace.log). This run extends the same miter.
+# -seq 8 proves trigger==0 at every step through step 8.
+# seq 20 runs in this same process only when seq 8 used under 10 minutes.
+log SEQ8
+exec -expect-return 0 -- python3 formal/pin_seq_gate.py start
+sat -seq 8 -set-init-zero -timeout 1100 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
 
-log CYCLE1
-sat -seq 2 -set-init-zero -timeout 500 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
+log SEQ8_DONE
+exec -expect-return 0 -- python3 formal/pin_seq_gate.py check
+
+log SEQ20
+sat -seq 20 -set-init-zero -timeout 1100 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
