@@ -1,0 +1,21 @@
+read_verilog -DFUNCTIONAL formal/gf180_functional.v
+hierarchy -top gf180mcu_fd_sc_mcu7t5v0__dffq_1
+proc
+flatten
+opt -full
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_1 gold
+design -stash gold
+read_verilog formal/dffq_reg.v
+hierarchy -top gf180mcu_fd_sc_mcu7t5v0__dffq_1
+proc
+flatten
+opt -full
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_1 gate
+design -copy-from gold gold
+equiv_make gold gate equiv
+hierarchy -top equiv
+flatten
+opt -full
+equiv_simple
+equiv_induct
+equiv_status -assert
