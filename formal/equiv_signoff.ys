@@ -45,6 +45,10 @@ hierarchy -top equiv
 flatten
 opt -full
 equiv_simple
-equiv_induct -seq 8
+# One SPI register write is 16 counted SCLK rises. With rst_ff/rst_s and
+# the two-flop CS sync, the 16th rise lands on cycle 32 if SCLK toggles
+# every cycle and MOSI is held. seq 36 covers that write and two cycles
+# after the coefficient register updates.
+equiv_induct -seq 36
 equiv_simple
 equiv_status -assert

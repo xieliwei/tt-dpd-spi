@@ -2,7 +2,7 @@
 
 The Verilog is the source synthesized for `option_6tile_p`, plus one Verilator `DECLFILENAME` waiver comment at the top of each source file. The GDS is a new route of this RTL (`src/runs/signoff_3x2d`). It is not the old 20 ns GDS and it is not `signoff_3x2b`.
 
-This route is not sign-off. Max-slew at `max_ss_125C_3v00` is still 146 violations, and equivalence is 579 proved / 554 unproved. The numbers below are the logs from this route, not a claim that those two checks passed.
+This route is not sign-off. Max-slew at `max_ss_125C_3v00` is still 146 violations. The last `equiv_status` is the seq-8 run: 579 proved / 554 unproved. A seq-36 induct hit its 30 minute bound during induction step 19 and did not print a new count. The numbers below are the logs, not a claim that those two checks passed.
 
 ## Clock
 
@@ -10,7 +10,7 @@ Sign-off clock is still **30.0 ns** (`src/signoff_30.sdc`, `CLOCK_PERIOD` 30, `i
 
 The post-route STA that produced +2.656 ns setup used `src/signoff_30.sdc`. On the worst setup path at `max_ss_125C_3v00` the capture edge is 30.000 ns and the data required time is 33.775 ns (`56-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt`, slack 2.655725 ns, data arrival 31.119 ns). `clock.rpt` in that corner reports `period_min` 27.34 ns and fmax 36.57 MHz. That fmax is the zero-slack number. Do not tell the host to run at 36.57 MHz.
 
-146 pins at that corner still have a transition above the 3 ns `set_max_transition` limit, worst 6.609 ns. Those edges are outside the liberty table, so the slack on paths through them is not a liberty-table result. The table below is what OpenSTA printed. It is not a clean slew sign-off.
+146 pins at that corner still have a transition above the 3 ns `set_max_transition` limit, worst 6.609 ns on `_08746_/A2`. The ss liberty `input_net_transition` index runs from 0.02 ns to 15.6 ns, `slew_derate_from_library` is 0.5, and the slew thresholds are 30% and 70%. The reported 6.609 ns is below 15.6 ns and below the derated 7.8 ns, so that edge is inside the characterized index. The 3 ns design rule is still violated on 146 pins. That is not a short leftover list, and it is not a clean slew sign-off. The table below is what OpenSTA printed.
 
 Repair during place-and-route used a tighter 20 ns SDC (`src/pnr_20.sdc`) so the resizer did not drop drive, then `repair_design` after global route with a 40% slew margin and a 30% capacitance margin. `src/runs/signoff_3x2d/final/sdc/tt_um_xieliwei_microdpd.sdc` is still that 20 ns constraint. Do not present that file as the sign-off clock. The nine-corner numbers below are the STA that read `signoff_30.sdc`.
 
@@ -44,6 +44,26 @@ Slew counts at the other corners: nom_tt 2, nom_ss 57, nom_ff 0, min_tt 0, min_s
 
 `signoff_3x2b` had 2208 max-slew, 57 max-fanout, and 3 max-cap at this corner. This route cleared fanout (CTS sink clusters of 10) and cut the slew count. It did not reach 0.
 
+## Driver upsize (`signoff_3x2e`)
+
+The 146 max_ss violators are 50 driver instances. 38 had a larger master and were replaced one drive step up (`oai21_2` to `oai21_4`, `dffq_1` to `dffq_2`, `buf_4` to `buf_8` on `fanout576`, and the same kind of step on the rest). The 12 already at the largest master (`nor4_4`, `aoi221_4`, `aoi21_4`, `nor3_4`, `oai31_4`) each got one `buf_4` named `slewfix*`. The edit started from the pre-fill routed database of `signoff_3x2d`. Detailed placement displacement was 2809.5 µm, check_placement returned 0, and the wires were ripped and routed again with 4 threads. The detail router finished at 0 violations. Antenna repair inserted 13 diodes, the second detail route finished at 0 violations, and `check_antennas` reported 0 net violations and 0 pin violations. Magic DRC and LVS were not run on this route.
+
+Post-route STA used the Verilog netlist plus the extracted SPEF and `src/signoff_30.sdc`. At `max_ss_125C_3v00` the worst setup is +2.155 ns and the worst hold is +1.574 ns. Max-slew violations are **196**, worst 6.64 ns on `_08777_/A2`. Max-cap violations are 7. Max-fanout violations are 0. 196 is more than the 146 on `signoff_3x2d`, so this route is not the one kept. The nine corners of this attempt:
+
+| Corner | Hold | Setup | Slew | Cap |
+| --- | ---: | ---: | ---: | ---: |
+| nom_tt_025C_3v30 | 0.808 | 15.566 | 2 | 5 |
+| nom_ss_125C_3v00 | 1.752 | 3.320 | 117 | 5 |
+| nom_ff_n40C_3v60 | 0.336 | 18.977 | 0 | 5 |
+| min_tt_025C_3v30 | 0.823 | 15.795 | 0 | 3 |
+| min_ss_125C_3v00 | 1.900 | 4.262 | 75 | 3 |
+| min_ff_n40C_3v60 | 0.345 | 19.114 | 0 | 3 |
+| max_tt_025C_3v30 | 0.790 | 15.287 | 2 | 6 |
+| max_ss_125C_3v00 | 1.574 | 2.155 | 196 | 7 |
+| max_ff_n40C_3v60 | 0.325 | 18.811 | 0 | 6 |
+
+Every setup slack is above +1.0 ns and every hold slack is above +0.3 ns. The slew count is not 0, and 196 pins is not a short leftover list. The clock stays 30 ns.
+
 ## Physical
 
 On `signoff_3x2d`: routing DRC 0 (`route__drc_errors`), Magic DRC 0 (`magic__drc_error__count`), LVS `design__lvs_error__count` 0, antenna violating nets and pins 0. KLayout DRC did not run: the same null runset as `signoff_3x2b`.
@@ -54,7 +74,11 @@ Cocotb versus `models/mp_dpd_golden.py` (M=3, no fifth-order term, `FRAC_BITS=2`
 
 Yosys `sat -prove-asserts` on the committed RTL was not re-run. The RTL schedule was not edited.
 
-Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` and `initial Q = 0` (`formal/dffq_reg.v`). `rst_ff` is that same cell: while `rst_n` is low its D is `rst_slow` (`rst_n` through six inversions), so the reset value is 0. Escaped gate bits are rewritten to vectors by `formal/split_nl_bits.py` before the compare. `results/formal/equiv_signoff.log` is one `equiv_induct -seq 8` on `signoff_3x2d`. `equiv_status` reports **579 proved and 554 unproved** `$equiv` cells. No unproved gate side is `1'x`. The unproved gold names are the datapath (`acc_i`, `acc_q`, `opa_*`, `br*`, `g*`, adder `hi*`, `st_p`, `out_data_r`), the coefficient bytes, `spi_shift_out`, `reg_out_shift`, and `uio_out[7]`. The full list is in that log. Gate-level cocotb on the unmodified netlist is the functional evidence.
+Equivalence did not pass. `formal/equiv_signoff.ys` models `dffq_1/2/4` with `output reg Q` and `initial Q = 0` (`formal/dffq_reg.v`). `rst_ff` is that same cell: while `rst_n` is low its D is `rst_slow` (`rst_n` through six inversions), so the reset value is 0. Escaped gate bits are rewritten to vectors by `formal/split_nl_bits.py` before the compare. The seq-8 run on `signoff_3x2d`, still in commit `ab7b5ca`, reported **579 proved and 554 unproved** `$equiv` cells, with no gate side equal to `1'x`.
+
+A full register write is 16 counted SCLK rises. With `rst_ff`/`rst_s` and the two-flop CS synchronizer, the 16th rise is cycle 32 when SCLK toggles every cycle. `equiv_induct -seq 36` was run on the same `signoff_3x2d` netlist with a 30 minute bound (`results/formal/equiv_signoff.log`, exit 124). The base case from the zero initial state existed through step 19. The induction step failed at every completed depth through step 18. The process was killed while proving induction step 19, before `equiv_status`. There is no new proved/unproved count.
+
+An output-port proof, not a full-state proof, is `formal/equiv_outputs.ys`. It builds a miter whose `trigger` is 1 when `uo_out`, `uio_out`, or `uio_oe` differ, and runs `sat -tempinduct-baseonly -maxsteps 96 -set-init-zero -prove trigger 0`. `results/formal/equiv_outputs.log` proves the base case through length 42 and was killed by a 25 minute bound while solving length 43 (exit 124). Length 42 covers one 16-bit SPI write. It does not cover a second write. No `$equiv` status was produced, and this is not a claim that equivalence passed.
 
 ## What the host programs
 

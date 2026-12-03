@@ -9,7 +9,7 @@ mkdir -p results/formal
 echo EQUIV_START $(date -Is)
 # Bound the induct. A non-zero status is the result, not a script bug.
 set +e
-timeout 25m yosys -q -l results/formal/equiv_signoff.log formal/equiv_signoff.ys
+timeout 30m yosys -q -l results/formal/equiv_signoff.log formal/equiv_signoff.ys
 echo EQUIV_EXIT $?
 set -e
 echo EQUIV_DONE $(date -Is)

@@ -1,0 +1,44 @@
+# Output-port proof only. Not a full-state equivalence.
+# Same real-Q, power-on-0 model as formal/equiv_signoff.ys.
+# trigger is 1 when any module output differs (uo_out, uio_out, uio_oe).
+# -tempinduct-baseonly checks the first 96 cycles from the zero initial
+# state, for every input sequence. 96 cycles covers reset, two 16-bit SPI
+# writes (the 16th counted rise of a write is cycle 32 on the fastest
+# schedule), and a legal Q-to-Q spacing of 8 after that.
+read_verilog -sv src/add12.v
+read_verilog -sv src/gain12.v
+read_verilog -sv src/dpd_s12.v
+read_verilog -sv src/project.v
+hierarchy -top tt_um_xieliwei_microdpd
+setattr -mod -unset keep_hierarchy
+flatten
+proc
+opt -full
+memory
+opt -full
+setundef -zero -undriven -init
+clk2fflogic
+setundef -zero -undriven
+opt -full
+rename tt_um_xieliwei_microdpd gold
+design -stash gold
+
+read_verilog -DFUNCTIONAL formal/gf180_functional.v
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_1 gf180mcu_fd_sc_mcu7t5v0__dffq_1_udp
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_2 gf180mcu_fd_sc_mcu7t5v0__dffq_2_udp
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_4 gf180mcu_fd_sc_mcu7t5v0__dffq_4_udp
+read_verilog formal/dffq_reg.v
+read_verilog -sv formal/nl_bits.v
+hierarchy -top tt_um_xieliwei_microdpd
+proc
+flatten
+opt -full
+setundef -zero -undriven -init
+clk2fflogic
+setundef -zero -undriven
+opt -full
+rename tt_um_xieliwei_microdpd gate
+design -copy-from gold gold
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+sat -tempinduct-baseonly -maxsteps 96 -set-init-zero -prove trigger 0
