@@ -1,0 +1,56 @@
+# Pin check with flops kept. Not a full-state equivalence.
+# Same real-Q, power-on-0, no-1'x prep as formal/equiv_outputs.ys.
+# No internal cuts. Free inputs are only clk, rst_n, ena, ui_in, uio_in.
+# uio_oe is not part of this proof.
+# Cycle 0 is SAT step 1 (flop Q still the power-on 0).
+# Cycle 1 is SAT step 2 (one clock update).
+read_verilog -sv src/add12.v
+read_verilog -sv src/gain12.v
+read_verilog -sv src/dpd_s12.v
+read_verilog -sv src/project.v
+hierarchy -top tt_um_xieliwei_microdpd
+setattr -mod -unset keep_hierarchy
+flatten
+proc
+opt -full
+memory
+opt -full
+setundef -zero -undriven -init
+clk2fflogic
+setundef -zero -undriven
+opt -full
+rename tt_um_xieliwei_microdpd gold
+design -stash gold
+
+read_verilog -DFUNCTIONAL formal/gf180_functional.v
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_1 gf180mcu_fd_sc_mcu7t5v0__dffq_1_udp
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_2 gf180mcu_fd_sc_mcu7t5v0__dffq_2_udp
+rename gf180mcu_fd_sc_mcu7t5v0__dffq_4 gf180mcu_fd_sc_mcu7t5v0__dffq_4_udp
+read_verilog formal/dffq_reg.v
+read_verilog -sv formal/nl_bits.v
+hierarchy -top tt_um_xieliwei_microdpd
+proc
+flatten
+opt -full
+setundef -zero -undriven -init
+clk2fflogic
+setundef -zero -undriven
+opt -full
+rename tt_um_xieliwei_microdpd gate
+design -copy-from gold gold
+
+select -module gold
+delete -output w:\uio_oe
+select -module gate
+delete -output w:\uio_oe
+select -clear
+miter -equiv -flatten -make_outputs -make_outcmp gold gate miter
+hierarchy -top miter
+setundef -zero -undriven
+portlist
+
+log CYCLE0
+sat -seq 1 -set-init-zero -timeout 500 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
+
+log CYCLE1
+sat -seq 2 -set-init-zero -timeout 500 -show \in_clk -show \in_rst_n -show \in_ena -show \in_ui_in -show \in_uio_in -show \gold_uo_out -show \gate_uo_out -show \gold_uio_out -show \gate_uio_out -show \cmp_uo_out -show \cmp_uio_out -show \trigger -prove \trigger 1'b0
