@@ -1,0 +1,303 @@
+`default_nettype none
+// Two programmed coefficient sets, one sample. Reset coeffs are 0.
+module f_two(input wire clk, input wire rst_n);
+  reg [7:0] ui;
+  reg [7:0] uio;
+  wire [7:0] uo, uio_o, uio_oe;
+  reg [9:0] cyc;
+  reg saw80, saw64;
+  tt_um_xieliwei_microdpd dut(
+    .ui_in(ui), .uo_out(uo), .uio_in(uio), .uio_out(uio_o),
+    .uio_oe(uio_oe), .ena(1'b1), .clk(clk), .rst_n(rst_n));
+  always @(*) begin
+    ui = 8'd0; uio = 8'h08;
+    case (cyc)
+      10'd0: begin ui = 8'd0; uio = 8'h00; end
+      10'd1: begin ui = 8'd0; uio = 8'h00; end
+      10'd2: begin ui = 8'd0; uio = 8'h00; end
+      10'd3: begin ui = 8'd0; uio = 8'h20; end
+      10'd4: begin ui = 8'd0; uio = 8'h20; end
+      10'd5: begin ui = 8'd0; uio = 8'h30; end
+      10'd6: begin ui = 8'd0; uio = 8'h30; end
+      10'd7: begin ui = 8'd0; uio = 8'h00; end
+      10'd8: begin ui = 8'd0; uio = 8'h00; end
+      10'd9: begin ui = 8'd0; uio = 8'h10; end
+      10'd10: begin ui = 8'd0; uio = 8'h10; end
+      10'd11: begin ui = 8'd0; uio = 8'h00; end
+      10'd12: begin ui = 8'd0; uio = 8'h00; end
+      10'd13: begin ui = 8'd0; uio = 8'h10; end
+      10'd14: begin ui = 8'd0; uio = 8'h10; end
+      10'd15: begin ui = 8'd0; uio = 8'h20; end
+      10'd16: begin ui = 8'd0; uio = 8'h20; end
+      10'd17: begin ui = 8'd0; uio = 8'h30; end
+      10'd18: begin ui = 8'd0; uio = 8'h30; end
+      10'd19: begin ui = 8'd0; uio = 8'h00; end
+      10'd20: begin ui = 8'd0; uio = 8'h00; end
+      10'd21: begin ui = 8'd0; uio = 8'h10; end
+      10'd22: begin ui = 8'd0; uio = 8'h10; end
+      10'd23: begin ui = 8'd0; uio = 8'h00; end
+      10'd24: begin ui = 8'd0; uio = 8'h00; end
+      10'd25: begin ui = 8'd0; uio = 8'h10; end
+      10'd26: begin ui = 8'd0; uio = 8'h10; end
+      10'd27: begin ui = 8'd0; uio = 8'h00; end
+      10'd28: begin ui = 8'd0; uio = 8'h00; end
+      10'd29: begin ui = 8'd0; uio = 8'h10; end
+      10'd30: begin ui = 8'd0; uio = 8'h10; end
+      10'd31: begin ui = 8'd0; uio = 8'h00; end
+      10'd32: begin ui = 8'd0; uio = 8'h00; end
+      10'd33: begin ui = 8'd0; uio = 8'h10; end
+      10'd34: begin ui = 8'd0; uio = 8'h10; end
+      10'd35: begin ui = 8'd0; uio = 8'h00; end
+      10'd36: begin ui = 8'd0; uio = 8'h00; end
+      10'd37: begin ui = 8'd0; uio = 8'h10; end
+      10'd38: begin ui = 8'd0; uio = 8'h10; end
+      10'd39: begin ui = 8'd0; uio = 8'h20; end
+      10'd40: begin ui = 8'd0; uio = 8'h20; end
+      10'd41: begin ui = 8'd0; uio = 8'h30; end
+      10'd42: begin ui = 8'd0; uio = 8'h30; end
+      10'd43: begin ui = 8'd0; uio = 8'h00; end
+      10'd44: begin ui = 8'd0; uio = 8'h00; end
+      10'd45: begin ui = 8'd0; uio = 8'h10; end
+      10'd46: begin ui = 8'd0; uio = 8'h10; end
+      10'd47: begin ui = 8'd0; uio = 8'h00; end
+      10'd48: begin ui = 8'd0; uio = 8'h00; end
+      10'd49: begin ui = 8'd0; uio = 8'h10; end
+      10'd50: begin ui = 8'd0; uio = 8'h10; end
+      10'd51: begin ui = 8'd0; uio = 8'h00; end
+      10'd52: begin ui = 8'd0; uio = 8'h00; end
+      10'd53: begin ui = 8'd0; uio = 8'h10; end
+      10'd54: begin ui = 8'd0; uio = 8'h10; end
+      10'd55: begin ui = 8'd0; uio = 8'h00; end
+      10'd56: begin ui = 8'd0; uio = 8'h00; end
+      10'd57: begin ui = 8'd0; uio = 8'h10; end
+      10'd58: begin ui = 8'd0; uio = 8'h10; end
+      10'd59: begin ui = 8'd0; uio = 8'h00; end
+      10'd60: begin ui = 8'd0; uio = 8'h00; end
+      10'd61: begin ui = 8'd0; uio = 8'h10; end
+      10'd62: begin ui = 8'd0; uio = 8'h10; end
+      10'd63: begin ui = 8'd0; uio = 8'h00; end
+      10'd64: begin ui = 8'd0; uio = 8'h00; end
+      10'd65: begin ui = 8'd0; uio = 8'h10; end
+      10'd66: begin ui = 8'd0; uio = 8'h10; end
+      10'd67: begin ui = 8'd0; uio = 8'h08; end
+      10'd68: begin ui = 8'd0; uio = 8'h08; end
+      10'd69: begin ui = 8'd0; uio = 8'h08; end
+      10'd70: begin ui = 8'd0; uio = 8'h08; end
+      10'd71: begin ui = 8'd0; uio = 8'h00; end
+      10'd72: begin ui = 8'd0; uio = 8'h00; end
+      10'd73: begin ui = 8'd0; uio = 8'h00; end
+      10'd74: begin ui = 8'd0; uio = 8'h20; end
+      10'd75: begin ui = 8'd0; uio = 8'h20; end
+      10'd76: begin ui = 8'd0; uio = 8'h30; end
+      10'd77: begin ui = 8'd0; uio = 8'h30; end
+      10'd78: begin ui = 8'd0; uio = 8'h00; end
+      10'd79: begin ui = 8'd0; uio = 8'h00; end
+      10'd80: begin ui = 8'd0; uio = 8'h10; end
+      10'd81: begin ui = 8'd0; uio = 8'h10; end
+      10'd82: begin ui = 8'd0; uio = 8'h00; end
+      10'd83: begin ui = 8'd0; uio = 8'h00; end
+      10'd84: begin ui = 8'd0; uio = 8'h10; end
+      10'd85: begin ui = 8'd0; uio = 8'h10; end
+      10'd86: begin ui = 8'd0; uio = 8'h00; end
+      10'd87: begin ui = 8'd0; uio = 8'h00; end
+      10'd88: begin ui = 8'd0; uio = 8'h10; end
+      10'd89: begin ui = 8'd0; uio = 8'h10; end
+      10'd90: begin ui = 8'd0; uio = 8'h00; end
+      10'd91: begin ui = 8'd0; uio = 8'h00; end
+      10'd92: begin ui = 8'd0; uio = 8'h10; end
+      10'd93: begin ui = 8'd0; uio = 8'h10; end
+      10'd94: begin ui = 8'd0; uio = 8'h00; end
+      10'd95: begin ui = 8'd0; uio = 8'h00; end
+      10'd96: begin ui = 8'd0; uio = 8'h10; end
+      10'd97: begin ui = 8'd0; uio = 8'h10; end
+      10'd98: begin ui = 8'd0; uio = 8'h00; end
+      10'd99: begin ui = 8'd0; uio = 8'h00; end
+      10'd100: begin ui = 8'd0; uio = 8'h10; end
+      10'd101: begin ui = 8'd0; uio = 8'h10; end
+      10'd102: begin ui = 8'd0; uio = 8'h00; end
+      10'd103: begin ui = 8'd0; uio = 8'h00; end
+      10'd104: begin ui = 8'd0; uio = 8'h10; end
+      10'd105: begin ui = 8'd0; uio = 8'h10; end
+      10'd106: begin ui = 8'd0; uio = 8'h00; end
+      10'd107: begin ui = 8'd0; uio = 8'h00; end
+      10'd108: begin ui = 8'd0; uio = 8'h10; end
+      10'd109: begin ui = 8'd0; uio = 8'h10; end
+      10'd110: begin ui = 8'd0; uio = 8'h00; end
+      10'd111: begin ui = 8'd0; uio = 8'h00; end
+      10'd112: begin ui = 8'd0; uio = 8'h10; end
+      10'd113: begin ui = 8'd0; uio = 8'h10; end
+      10'd114: begin ui = 8'd0; uio = 8'h00; end
+      10'd115: begin ui = 8'd0; uio = 8'h00; end
+      10'd116: begin ui = 8'd0; uio = 8'h10; end
+      10'd117: begin ui = 8'd0; uio = 8'h10; end
+      10'd118: begin ui = 8'd0; uio = 8'h00; end
+      10'd119: begin ui = 8'd0; uio = 8'h00; end
+      10'd120: begin ui = 8'd0; uio = 8'h10; end
+      10'd121: begin ui = 8'd0; uio = 8'h10; end
+      10'd122: begin ui = 8'd0; uio = 8'h00; end
+      10'd123: begin ui = 8'd0; uio = 8'h00; end
+      10'd124: begin ui = 8'd0; uio = 8'h10; end
+      10'd125: begin ui = 8'd0; uio = 8'h10; end
+      10'd126: begin ui = 8'd0; uio = 8'h00; end
+      10'd127: begin ui = 8'd0; uio = 8'h00; end
+      10'd128: begin ui = 8'd0; uio = 8'h10; end
+      10'd129: begin ui = 8'd0; uio = 8'h10; end
+      10'd130: begin ui = 8'd0; uio = 8'h00; end
+      10'd131: begin ui = 8'd0; uio = 8'h00; end
+      10'd132: begin ui = 8'd0; uio = 8'h10; end
+      10'd133: begin ui = 8'd0; uio = 8'h10; end
+      10'd134: begin ui = 8'd0; uio = 8'h20; end
+      10'd135: begin ui = 8'd0; uio = 8'h20; end
+      10'd136: begin ui = 8'd0; uio = 8'h30; end
+      10'd137: begin ui = 8'd0; uio = 8'h30; end
+      10'd138: begin ui = 8'd0; uio = 8'h08; end
+      10'd139: begin ui = 8'd0; uio = 8'h08; end
+      10'd140: begin ui = 8'd0; uio = 8'h08; end
+      10'd141: begin ui = 8'd0; uio = 8'h08; end
+      10'd142: begin ui = 8'd64; uio = 8'h09; end
+      10'd143: begin ui = 8'd0; uio = 8'h0B; end
+      10'd144: begin ui = 8'd0; uio = 8'h08; end
+      10'd145: begin ui = 8'd0; uio = 8'h08; end
+      10'd146: begin ui = 8'd0; uio = 8'h08; end
+      10'd147: begin ui = 8'd0; uio = 8'h08; end
+      10'd148: begin ui = 8'd0; uio = 8'h08; end
+      10'd149: begin ui = 8'd0; uio = 8'h08; end
+      10'd150: begin ui = 8'd0; uio = 8'h08; end
+      10'd151: begin ui = 8'd0; uio = 8'h08; end
+      10'd152: begin ui = 8'd0; uio = 8'h08; end
+      10'd153: begin ui = 8'd0; uio = 8'h08; end
+      10'd154: begin ui = 8'd0; uio = 8'h08; end
+      10'd155: begin ui = 8'd0; uio = 8'h08; end
+      10'd156: begin ui = 8'd0; uio = 8'h08; end
+      10'd157: begin ui = 8'd0; uio = 8'h08; end
+      10'd158: begin ui = 8'd0; uio = 8'h08; end
+      10'd159: begin ui = 8'd0; uio = 8'h08; end
+      10'd160: begin ui = 8'd0; uio = 8'h08; end
+      10'd161: begin ui = 8'd0; uio = 8'h08; end
+      10'd162: begin ui = 8'd0; uio = 8'h08; end
+      10'd163: begin ui = 8'd0; uio = 8'h08; end
+      10'd164: begin ui = 8'd0; uio = 8'h08; end
+      10'd165: begin ui = 8'd0; uio = 8'h08; end
+      10'd166: begin ui = 8'd0; uio = 8'h08; end
+      10'd167: begin ui = 8'd0; uio = 8'h08; end
+      10'd168: begin ui = 8'd0; uio = 8'h00; end
+      10'd169: begin ui = 8'd0; uio = 8'h00; end
+      10'd170: begin ui = 8'd0; uio = 8'h00; end
+      10'd171: begin ui = 8'd0; uio = 8'h20; end
+      10'd172: begin ui = 8'd0; uio = 8'h20; end
+      10'd173: begin ui = 8'd0; uio = 8'h30; end
+      10'd174: begin ui = 8'd0; uio = 8'h30; end
+      10'd175: begin ui = 8'd0; uio = 8'h00; end
+      10'd176: begin ui = 8'd0; uio = 8'h00; end
+      10'd177: begin ui = 8'd0; uio = 8'h10; end
+      10'd178: begin ui = 8'd0; uio = 8'h10; end
+      10'd179: begin ui = 8'd0; uio = 8'h00; end
+      10'd180: begin ui = 8'd0; uio = 8'h00; end
+      10'd181: begin ui = 8'd0; uio = 8'h10; end
+      10'd182: begin ui = 8'd0; uio = 8'h10; end
+      10'd183: begin ui = 8'd0; uio = 8'h20; end
+      10'd184: begin ui = 8'd0; uio = 8'h20; end
+      10'd185: begin ui = 8'd0; uio = 8'h30; end
+      10'd186: begin ui = 8'd0; uio = 8'h30; end
+      10'd187: begin ui = 8'd0; uio = 8'h00; end
+      10'd188: begin ui = 8'd0; uio = 8'h00; end
+      10'd189: begin ui = 8'd0; uio = 8'h10; end
+      10'd190: begin ui = 8'd0; uio = 8'h10; end
+      10'd191: begin ui = 8'd0; uio = 8'h00; end
+      10'd192: begin ui = 8'd0; uio = 8'h00; end
+      10'd193: begin ui = 8'd0; uio = 8'h10; end
+      10'd194: begin ui = 8'd0; uio = 8'h10; end
+      10'd195: begin ui = 8'd0; uio = 8'h00; end
+      10'd196: begin ui = 8'd0; uio = 8'h00; end
+      10'd197: begin ui = 8'd0; uio = 8'h10; end
+      10'd198: begin ui = 8'd0; uio = 8'h10; end
+      10'd199: begin ui = 8'd0; uio = 8'h00; end
+      10'd200: begin ui = 8'd0; uio = 8'h00; end
+      10'd201: begin ui = 8'd0; uio = 8'h10; end
+      10'd202: begin ui = 8'd0; uio = 8'h10; end
+      10'd203: begin ui = 8'd0; uio = 8'h00; end
+      10'd204: begin ui = 8'd0; uio = 8'h00; end
+      10'd205: begin ui = 8'd0; uio = 8'h10; end
+      10'd206: begin ui = 8'd0; uio = 8'h10; end
+      10'd207: begin ui = 8'd0; uio = 8'h00; end
+      10'd208: begin ui = 8'd0; uio = 8'h00; end
+      10'd209: begin ui = 8'd0; uio = 8'h10; end
+      10'd210: begin ui = 8'd0; uio = 8'h10; end
+      10'd211: begin ui = 8'd0; uio = 8'h00; end
+      10'd212: begin ui = 8'd0; uio = 8'h00; end
+      10'd213: begin ui = 8'd0; uio = 8'h10; end
+      10'd214: begin ui = 8'd0; uio = 8'h10; end
+      10'd215: begin ui = 8'd0; uio = 8'h00; end
+      10'd216: begin ui = 8'd0; uio = 8'h00; end
+      10'd217: begin ui = 8'd0; uio = 8'h10; end
+      10'd218: begin ui = 8'd0; uio = 8'h10; end
+      10'd219: begin ui = 8'd0; uio = 8'h00; end
+      10'd220: begin ui = 8'd0; uio = 8'h00; end
+      10'd221: begin ui = 8'd0; uio = 8'h10; end
+      10'd222: begin ui = 8'd0; uio = 8'h10; end
+      10'd223: begin ui = 8'd0; uio = 8'h00; end
+      10'd224: begin ui = 8'd0; uio = 8'h00; end
+      10'd225: begin ui = 8'd0; uio = 8'h10; end
+      10'd226: begin ui = 8'd0; uio = 8'h10; end
+      10'd227: begin ui = 8'd0; uio = 8'h00; end
+      10'd228: begin ui = 8'd0; uio = 8'h00; end
+      10'd229: begin ui = 8'd0; uio = 8'h10; end
+      10'd230: begin ui = 8'd0; uio = 8'h10; end
+      10'd231: begin ui = 8'd0; uio = 8'h00; end
+      10'd232: begin ui = 8'd0; uio = 8'h00; end
+      10'd233: begin ui = 8'd0; uio = 8'h10; end
+      10'd234: begin ui = 8'd0; uio = 8'h10; end
+      10'd235: begin ui = 8'd0; uio = 8'h08; end
+      10'd236: begin ui = 8'd0; uio = 8'h08; end
+      10'd237: begin ui = 8'd0; uio = 8'h08; end
+      10'd238: begin ui = 8'd0; uio = 8'h08; end
+      10'd239: begin ui = 8'd64; uio = 8'h09; end
+      10'd240: begin ui = 8'd0; uio = 8'h0B; end
+      10'd241: begin ui = 8'd0; uio = 8'h08; end
+      10'd242: begin ui = 8'd0; uio = 8'h08; end
+      10'd243: begin ui = 8'd0; uio = 8'h08; end
+      10'd244: begin ui = 8'd0; uio = 8'h08; end
+      10'd245: begin ui = 8'd0; uio = 8'h08; end
+      10'd246: begin ui = 8'd0; uio = 8'h08; end
+      10'd247: begin ui = 8'd0; uio = 8'h08; end
+      10'd248: begin ui = 8'd0; uio = 8'h08; end
+      10'd249: begin ui = 8'd0; uio = 8'h08; end
+      10'd250: begin ui = 8'd0; uio = 8'h08; end
+      10'd251: begin ui = 8'd0; uio = 8'h08; end
+      10'd252: begin ui = 8'd0; uio = 8'h08; end
+      10'd253: begin ui = 8'd0; uio = 8'h08; end
+      10'd254: begin ui = 8'd0; uio = 8'h08; end
+      10'd255: begin ui = 8'd0; uio = 8'h08; end
+      10'd256: begin ui = 8'd0; uio = 8'h08; end
+      10'd257: begin ui = 8'd0; uio = 8'h08; end
+      10'd258: begin ui = 8'd0; uio = 8'h08; end
+      10'd259: begin ui = 8'd0; uio = 8'h08; end
+      10'd260: begin ui = 8'd0; uio = 8'h08; end
+      10'd261: begin ui = 8'd0; uio = 8'h08; end
+      10'd262: begin ui = 8'd0; uio = 8'h08; end
+      10'd263: begin ui = 8'd0; uio = 8'h08; end
+      10'd264: begin ui = 8'd0; uio = 8'h08; end
+      10'd265: begin ui = 8'd0; uio = 8'h08; end
+      10'd266: begin ui = 8'd0; uio = 8'h08; end
+      10'd267: begin ui = 8'd0; uio = 8'h08; end
+      10'd268: begin ui = 8'd0; uio = 8'h08; end
+      10'd269: begin ui = 8'd0; uio = 8'h08; end
+      10'd270: begin ui = 8'd0; uio = 8'h08; end
+      10'd271: begin ui = 8'd0; uio = 8'h08; end
+      10'd272: begin ui = 8'd0; uio = 8'h08; end
+      default: begin ui = 8'd0; uio = 8'h08; end
+    endcase
+  end
+  always @(posedge clk) begin
+    if (!rst_n) begin cyc <= 0; saw80 <= 0; saw64 <= 0; end
+    else begin
+      cyc <= cyc + 1;
+      if (uio_o[6] && !uio_o[7] && uo == 8'd80) saw80 <= 1;
+      if (uio_o[6] && !uio_o[7] && uo == 8'd64 && saw80) saw64 <= 1;
+    end
+  end
+  always @(posedge clk) if (rst_n && cyc == 10'd272) begin
+    assert (saw80 && saw64);
+    assert (uio_oe == 8'b1100_0000);
+  end
+endmodule

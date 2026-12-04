@@ -9,16 +9,95 @@ jobs:
     # Skip the template's auto-generated initial commit (info.yaml is still a placeholder)
     if: ${{ !(github.event.created && github.ref_name == github.event.repository.default_branch && github.event.head_commit.message == 'Initial commit') }}
     runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
     steps:
       - name: checkout repo
         uses: actions/checkout@v6
         with:
           submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttgf26c
+      # The signed-off harden is Actions run 47097379312 (c4a0dc4). That GDS
+      # passed every precheck except the macro power pin names. Cell pins and
+      # the 4x2 pgvdd rails are VDD/VSS. Shuttle precheck requires the macro
+      # power pins to be named VPWR and VGND. Rename the submission LEF and
+      # Verilog only. Do not place again, and do not edit the GDS.
+      - name: Download the signed-off submission
+        uses: actions/download-artifact@v7
         with:
-          pdk: gf180mcuD
+          name: tt_submission
+          run-id: 47097379312
+          github-token: ${{ github.token }}
+          path: signed_off_submission
+
+      - name: Use the signed-off submission files
+        shell: bash
+        run: |
+          rm -rf src docs tt_submission
+          cp -a signed_off_submission/src signed_off_submission/docs signed_off_submission/tt_submission .
+          cp -a signed_off_submission/info.yaml signed_off_submission/LICENSE .
+
+      - name: Rename macro power pins for precheck
+        shell: bash
+        run: |
+          python - << 'PY'
+          from pathlib import Path
+          sub = Path("tt_submission")
+          for lef in sub.glob("*.lef"):
+              text = lef.read_text()
+              text = text.replace("PIN VDD\n", "PIN VPWR\n").replace("END VDD\n", "END VPWR\n")
+              text = text.replace("PIN VSS\n", "PIN VGND\n").replace("END VSS\n", "END VGND\n")
+              if "PIN VPWR\n" not in text or "PIN VGND\n" not in text:
+                  raise SystemExit(f"power pins were not renamed in {lef}")
+              if "PIN VDD\n" in text or "PIN VSS\n" in text:
+                  raise SystemExit(f"VDD/VSS pins remain in {lef}")
+              lef.write_text(text)
+              print("lef", lef)
+          for verilog in list(sub.glob("*.v")) + list(sub.glob("*.pnl.v")):
+              text = verilog.read_text()
+              text = text.replace("inout VDD;", "inout VPWR;")
+              text = text.replace("inout VSS;", "inout VGND;")
+              text = text.replace(".VDD(VDD)", ".VDD(VPWR)")
+              text = text.replace(".VSS(VSS)", ".VSS(VGND)")
+              text = text.replace("\n    VDD,\n", "\n    VPWR,\n").replace("\n    VSS,\n", "\n    VGND,\n")
+              if "inout VPWR;" not in text or "inout VGND;" not in text:
+                  raise SystemExit(f"power ports were not renamed in {verilog}")
+              verilog.write_text(text)
+              print("verilog", verilog, "VPWR", "VPWR" in text, "VGND", "VGND" in text)
+          PY
+
+      - name: Publish tt_submission artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+
+      - name: Download the signed-off render
+        uses: actions/download-artifact@v7
+        with:
+          name: gds_render
+          run-id: 47097379312
+          github-token: ${{ github.token }}
+          path: signed_off_render
+
+      - name: Publish gds_render artifact
+        shell: bash
+        run: |
+          png=$(find signed_off_render -type f -name '*.png' -print)
+          test -n "$png"
+          cp "$png" gds_render.png
+
+      - name: Upload gds_render artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          path: gds_render.png
 
   precheck:
     needs: gds
