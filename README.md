@@ -1,10 +1,14 @@
 # MicroDPD backup, 4x2
 
-This branch is the backup tile. It is not the design that will be ordered. The paid tile is the 3x2 submission. The gain of this 4x2 over that 3x2 was too small to pay for.
+Backup tile for the Tiny Tapeout `gf180mcuD` shuttle. The submission size is the 3x2. This 4x2 build carries the same RTL on a wider tile (1440.32 µm × 325.36 µm), hardened in `src/runs/signoff_place20`.
 
-The RTL is the source that was synthesized for `option_50mhz_f`. Later edits of that file timed worse and are not on this branch. The sign-off clock is **37.037 MHz** (`CLOCK_PERIOD` 27 ns). This part does not meet 50 MHz. 39.8 MHz was only the zero-slack edge of the old 20 ns run, with no margin.
+The maximum rated clock is **37.037 MHz (27.0 ns)**. At Q-to-Q spacing 8 (initiation interval 8) that is **4.630 complex Msps**. The 27 ns post-route STA has worst setup +1.882 ns at `max_ss_125C_3v00` and worst hold +0.348 ns at `min_ff_n40C_3v60`. The nine-corner table, the slew/cap/fanout counts, the physical checks, and the logic verification are in `docs/signoff.md`. The full datasheet is `docs/datasheet.md`.
 
-Initiation interval is 8 clocks. At 37.037 MHz that is **4.630 complex Msps**.
+Initiation interval is not a register. A complex sample is accepted on the Q strobe. Legal Q-to-Q spacing is exactly 8 clocks, or 12 clocks or more. Spacings of 7 and 9–11 are not supported; spacing of 6 or fewer in a steady stream drops samples. There is no backpressure flag.
+
+Residual mode emits the shifted polynomial (`ysat`). Standalone mode emits the sample plus the truncated polynomial (`sat8_16` of `st`). Coefficients, the mode, and the output shift are SPI registers and come up as 0. Reset clears `dpd_en`, so samples pass through until the host enables the polynomial. The `c5` (order-5) registers are read/write storage and are not connected to the polynomial in this revision. Keep SPI and the sample bus synchronous to `clk`.
+
+Host-measured ACLR improvement of a programmed coefficient set: +4.33 dB at PAC 0x1A shift 3, and +4.27 dB at PAC 0x1C shift 2.
 
 ## Pins
 
@@ -18,8 +22,4 @@ Initiation interval is 8 clocks. At 37.037 MHz that is **4.630 complex Msps**.
 | `uio_in[5:0]` | `{mosi, sclk, cs_n, bypass, in_is_q, in_valid}` |
 | `uio_out[7:6]` | `{out_is_q / spi_miso, out_valid}` |
 
-Reset clears bypass, every coefficient, and the output shift. Coefficients, residual versus standalone, and the shift are SPI registers. Nothing in the netlist is a trained coefficient.
-
-The fixed-point model is `models/clean50_golden.py`. Cocotb checks it, including `(64, 0)` with `c3 = 64` becoming `(80, 0)`, and `c3 = 0` returning `(64, 0)`.
-
-Sign-off numbers from the LibreLane run are in `docs/backup_4x2.md`.
+See `docs/info.md` for the full pin contract and register map.

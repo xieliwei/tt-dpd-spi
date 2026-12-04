@@ -1,10 +1,10 @@
 # Tiny Tapeout project information
-# Backup 4x2 tile. Not the design that will be ordered.
+# Backup 4x2 tile. The submission size is the 3x2.
 project:
   title:        "MicroDPD backup 4x2"
   author:       "LihWei Xie"
   discord:      ""
-  description:  "Backup 4x2 memory-polynomial DPD. Sign-off clock is 37.037 MHz (27 ns), II=8, 4.630 complex Msps. Not a 50 MHz part."
+  description:  "Backup 4x2 memory-polynomial DPD (orders 1 and 3, II=8). Maximum rated clock 37.037 MHz (27.0 ns), 4.630 complex Msps at spacing 8, on gf180mcuD 3.3 V."
   language:     "Verilog"
   clock_hz:     37037037
   tiles:        "4x2"
