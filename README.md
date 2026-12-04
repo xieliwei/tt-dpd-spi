@@ -1,6 +1,6 @@
 # MicroDPD backup, 4x2
 
-Backup tile for the Tiny Tapeout `gf180mcuD` shuttle. The submission size is the 3x2. This 4x2 build carries the same RTL on a wider tile (1440.32 µm × 325.36 µm), hardened in `src/runs/signoff_place20`.
+Backup tile for the Tiny Tapeout `gf180mcuD` shuttle. The submission size is the 3x2. This 4x2 build implements the same design and pin contract on a wider tile (1440.32 µm × 325.36 µm), hardened in `src/runs/signoff_place20`.
 
 The maximum rated clock is **37.037 MHz (27.0 ns)**. At Q-to-Q spacing 8 (initiation interval 8) that is **4.630 complex Msps**. The 27 ns post-route STA has worst setup +1.882 ns at `max_ss_125C_3v00` and worst hold +0.348 ns at `min_ff_n40C_3v60`. The nine-corner table, the slew/cap/fanout counts, the physical checks, and the logic verification are in `docs/signoff.md`. The full datasheet is `docs/datasheet.md`.
 

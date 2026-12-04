@@ -9,7 +9,7 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-MicroDPD is a 3-tap memory polynomial (orders 1 and 3) on a 4x2 `gf180mcuD` tile. It carries the same RTL as the 3x2 submission; this 4x2 build is a backup signed off at a higher clock. The host presents I then Q on `ui_in[7:0]`, with `in_valid` high and `in_is_q` selecting the lane. The result returns on `uo_out[7:0]` with `out_valid` / `out_is_q`. The `c5` registers (order 5) are read/write storage and reset to 0; they are not connected to the polynomial in this revision.
+MicroDPD is a 3-tap memory polynomial (orders 1 and 3) on a 4x2 `gf180mcuD` tile. It implements the same algorithm and interface as the 3x2 submission; this 4x2 build is a backup signed off at a higher clock. The host presents I then Q on `ui_in[7:0]`, with `in_valid` high and `in_is_q` selecting the lane. The result returns on `uo_out[7:0]` with `out_valid` / `out_is_q`. The `c5` registers (order 5) are read/write storage and reset to 0; they are not connected to the polynomial in this revision.
 
 The maximum rated clock is **37.037 MHz (27.0 ns)**. The initiation interval is 8 clocks, which is **4.630 complex Msps** at Q-to-Q spacing 8. Operation at or below this clock is supported; a slower clock adds setup margin and preserves hold. The 27 ns post-route STA of `src/runs/signoff_place20` has worst setup +1.882 ns at `max_ss_125C_3v00` and worst hold +0.348 ns at `min_ff_n40C_3v60` (`results/formal/sta_27ns.txt`). The nine-corner table is in `docs/signoff.md`.
 

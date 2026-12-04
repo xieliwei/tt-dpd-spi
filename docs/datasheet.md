@@ -5,7 +5,7 @@
 **Form factor:** Tiny Tapeout 4x2 tile, 1440.32 µm × 325.36 µm  ·  **Product status:** backup tile (the submission size is the 3x2)
 **Document revision:** A — 2026-12-05  ·  **Branch:** `tt-submit-4x2`
 
-MicroDPD is a runtime-programmable 3-tap memory-polynomial digital predistortion (DPD) coprocessor for a transmit signal chain. It applies odd-order (1st and 3rd) predistortion to an already pulse-shaped complex sample stream and returns the predistorted stream. This 4x2 build carries the same RTL as the 3x2 submission on a wider tile and is signed off at a higher clock.
+MicroDPD is a runtime-programmable 3-tap memory-polynomial digital predistortion (DPD) coprocessor for a transmit signal chain. It applies odd-order (1st and 3rd) predistortion to an already pulse-shaped complex sample stream and returns the predistorted stream. This 4x2 build implements the same memory-polynomial algorithm, SPI register map, and pin contract as the 3x2 submission, on a wider tile and signed off at a higher clock.
 
 ---
 
