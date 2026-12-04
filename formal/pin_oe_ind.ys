@@ -1,0 +1,11 @@
+# Incremental base-case pin-observable proof (uio_oe included) on the lean
+# cached miter. Proves trigger=0 for induction lengths 1,2,...,maxsteps from
+# the power-on-0 state, reusing the solver (warm-started learned clauses).
+# Each length prints "Base case for induction length K proven." as soon as it
+# holds, so the deepest proven depth is exact even if a later length is cut
+# off. This is the same conclusion as a monolithic sat -seq K: pin-observable
+# equivalence for every input sequence of length <= K.
+read_rtlil results/formal/pin_oe_miter.il
+hierarchy -top miter
+log TEMPIND_BASE_OE
+sat -tempinduct-baseonly -maxsteps 96 -set-init-zero -timeout 1200 -prove \trigger 1'b0

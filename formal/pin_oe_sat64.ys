@@ -1,0 +1,8 @@
+# Bounded pin-observable proof (uio_oe included) to depth 64.
+# Cycle 0 is SAT step 1. seq 64 covers cycles 0..63: reset (power-on 0 is the
+# reset state), the first 16-bit SPI write (commits ~cycle 32), and a second
+# SPI write that commits near cycle 64 on the fastest CS/SCLK schedule.
+read_rtlil results/formal/pin_oe_miter.il
+hierarchy -top miter
+log SEQ64_OE
+sat -seq 64 -set-init-zero -timeout 1600 -verify -prove \trigger 1'b0

@@ -1,0 +1,36 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_mp COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/xieliwei/tt-venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/xieliwei/tt-venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/xieliwei/tt-venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796359301
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/xieliwei/tt-venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mp.test_mp_core_full (1/4)
+                                                            Bit-exact verification of dpd_mp_core (Candidates B & C).
+171080.00ns INFO     cocotb.tb                          ALL dpd_mp_core (M_TAPS=3) cocotb checks PASSED (bit-exact across 177 samples)!
+171080.00ns INFO     cocotb.regression                  test_mp.test_mp_core_full passed
+171080.00ns INFO     cocotb.regression                  running test_mp.test_mp_back_to_back_ii8 (2/4)
+                                                            Back-to-back samples every 8 clocks stay bit-exact (complex rate is fclk/8).
+230180.00ns INFO     cocotb.regression                  test_mp.test_mp_back_to_back_ii8 passed
+230180.00ns INFO     cocotb.regression                  running test_mp.test_reset_defaults_and_c3_64 (3/4)
+                                                            Reset is coeffs 0, shift 0, DPD off. c3=64 maps (64,0) to (80,0); c3=0 returns (64,0).
+275270.00ns INFO     cocotb.regression                  test_mp.test_reset_defaults_and_c3_64 passed
+275270.00ns INFO     cocotb.regression                  running test_mp.test_mp_residual_ii8_shift0_and_shift3 (4/4)
+                                                            Residual mode at Q-to-Q spacing 8, output shift 0 and shift 3.
+311120.00ns INFO     cocotb.regression                  test_mp.test_mp_residual_ii8_shift0_and_shift3 passed
+311120.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_mp.test_mp_core_full                        PASS      171080.00          42.23       4051.07  **
+                                                        ** test_mp.test_mp_back_to_back_ii8                 PASS       59100.00           8.32       7103.25  **
+                                                        ** test_mp.test_reset_defaults_and_c3_64            PASS       45090.00           1.62      27833.70  **
+                                                        ** test_mp.test_mp_residual_ii8_shift0_and_shift3   PASS       35850.00           2.62      13685.11  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                               311120.00          54.80       5677.22  **
+                                                        ********************************************************************************************************
+VCD info: dumpfile tb.fst opened for output.

@@ -1,0 +1,8 @@
+# Bounded pin-observable proof (uio_oe included) to depth 80.
+# Cycle 0 is SAT step 1. seq 80 covers cycles 0..79, enough for reset plus
+# two back-to-back 16-bit SPI writes (each completes near cycle 32 with CS
+# framing) and a following legal Q-to-Q sample (spacing 8 or 12+).
+read_rtlil results/formal/pin_oe_miter.il
+hierarchy -top miter
+log SEQ80_OE
+sat -seq 80 -set-init-zero -timeout 1700 -verify -prove \trigger 1'b0
