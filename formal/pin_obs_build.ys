@@ -1,0 +1,3 @@
+# Build the same cut miter as the combo-cloud proofs, then save it.
+script formal/equiv_cut_build.ys
+write_rtlil results/formal/pin_obs_miter.il

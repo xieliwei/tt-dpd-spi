@@ -1,0 +1,12 @@
+# Full next-state of y_rnd bits 5..23, enable and reset included.
+# Bits 4:0 are not in the gate netlist and are not ports.
+script formal/equiv_cut_build.ys
+select -set cloud w:*ns_y* %x:+$equiv
+select -assert-min 1 @cloud
+select @cloud
+select -count
+select t:$equiv @cloud %d
+delete
+select -clear
+equiv_simple -v
+equiv_status -assert

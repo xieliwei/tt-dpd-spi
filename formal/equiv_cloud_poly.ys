@@ -1,0 +1,26 @@
+script formal/equiv_cut_build.ys
+select w:*ov_p0a_w*
+select -add w:*ov_p0b_w*
+select -add w:*ov_p1a_w*
+select -add w:*ov_p1b_w*
+select -add w:*ov_p2a_w*
+select -add w:*ov_p2b_w*
+select -add w:*ov_pr0_w*
+select -add w:*ov_pr1_w*
+select -add w:*ov_pr2_w*
+select -add w:*u_p0b.hi0*
+select -add w:*u_p0b.hi1*
+select -add w:*u_p1b.hi0*
+select -add w:*u_p1b.hi1*
+select -add w:*u_p2b.hi0*
+select -add w:*u_p2b.hi1*
+select -set wires %
+select -set cloud @wires %x:+$equiv
+select -assert-min 1 @cloud
+select @cloud
+select -count
+select t:$equiv @cloud %d
+delete
+select -clear
+equiv_simple -v
+equiv_status -assert

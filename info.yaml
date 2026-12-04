@@ -1,48 +1,45 @@
-# Tiny Tapeout project information (Wokwi project)
+# Tiny Tapeout project information
 project:
-  wokwi_id: "481550712996182017" # Set this to the ID of your Wokwi project (the number from the project's URL)
-  title: "Tiny Tapeout DPD 8bit SPI" # Project title
-  author: "xieliwei" # Your name
-  discord: "" # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description: "An 8-bit pre-distortion engine running on SPI" # One line description of what your project does
-  language: "Wokwi" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz: 125000000 # Clock frequency in Hz (or 0 if not applicable)
+  title:        "MicroDPD 3x2"
+  author:       "LihWei Xie"
+  discord:      ""
+  description:  "II=8 memory-polynomial DPD. Timed at 30 ns (33.333 MHz, 4.167 complex Msps) on gf180mcuD 3.3 V. Setup and hold meet the margin. Max-slew at ss is not clean. Does not close 50 MHz."
+  language:     "Verilog"
+  clock_hz:     33333333
+  tiles:        "3x2"
+  top_module:   "tt_um_xieliwei_microdpd"
+  source_files:
+    - "project.v"
+    - "dpd_s12.v"
+    - "add12.v"
+    - "gain12.v"
 
-  # How many tiles your design occupies? A single tile is about 340x160 uM.
-  tiles: "1x1" # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
-
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "sample_in[0]"
+  ui[1]: "sample_in[1]"
+  ui[2]: "sample_in[2]"
+  ui[3]: "sample_in[3]"
+  ui[4]: "sample_in[4]"
+  ui[5]: "sample_in[5]"
+  ui[6]: "sample_in[6]"
+  ui[7]: "sample_in[7] (sign)"
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "sample_out[0]"
+  uo[1]: "sample_out[1]"
+  uo[2]: "sample_out[2]"
+  uo[3]: "sample_out[3]"
+  uo[4]: "sample_out[4]"
+  uo[5]: "sample_out[5]"
+  uo[6]: "sample_out[6]"
+  uo[7]: "sample_out[7] (sign)"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "in_valid (input)"
+  uio[1]: "in_is_q (input, 0=I 1=Q)"
+  uio[2]: "bypass (input, 1=latency-matched pass-through)"
+  uio[3]: "spi_cs_n (input, active-low)"
+  uio[4]: "spi_sclk (input, SPI mode 0)"
+  uio[5]: "spi_mosi (input)"
+  uio[6]: "out_valid (output)"
+  uio[7]: "out_is_q / spi_miso (output; miso while cs_n is low)"
 
-# Do not change!
 yaml_version: 6

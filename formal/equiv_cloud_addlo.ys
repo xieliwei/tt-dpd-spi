@@ -1,0 +1,14 @@
+script formal/equiv_cut_build.ys
+select w:*u_dpd.lo0
+select -add w:*u_dpd.lo1
+select -add w:*u_dpd.lo2
+select -set wires %
+select -set cloud @wires %x:+$equiv
+select -assert-min 1 @cloud
+select @cloud
+select -count
+select t:$equiv @cloud %d
+delete
+select -clear
+equiv_simple -v
+equiv_status -assert
