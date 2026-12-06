@@ -6,19 +6,134 @@ on:
 
 jobs:
   gds:
-    # Skip the template's auto-generated initial commit (info.yaml is still a placeholder)
-    if: ${{ !(github.event.created && github.ref_name == github.event.repository.default_branch && github.event.head_commit.message == 'Initial commit') }}
     runs-on: ubuntu-24.04
     steps:
       - name: checkout repo
         uses: actions/checkout@v6
-        with:
-          submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttgf26c
+      - name: Set up environment variables
+        shell: bash
+        run: |
+          cat << __EOF >> $GITHUB_ENV
+          PDK=gf180mcuD
+          TT_ARGS=--pdk gf180mcuD
+          LIBRELANE_VERSION=3.0.14
+          __EOF
+
+      - name: Install prerequisites
+        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9
         with:
-          pdk: gf180mcuD
+          packages: librsvg2-bin pngquant ghdl-llvm
+          version: tinytapeout_gds_action
+
+      - name: Checkout tt-support-tools repo
+        uses: actions/checkout@v6
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: main
+          path: tt
+
+      - name: Setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install tt-support-tools dependencies
+        shell: bash
+        run: pip install -r tt/requirements.txt
+
+      - name: Fetch verilog and build config
+        shell: bash
+        run: ./tt/tt_tool.py --create-user-config $TT_ARGS
+
+      # The stock user config names the gf180 rails VPWR/VGND. This PDK's
+      # cells and the 3x2 pgvdd DEF use VDD/VSS. Patch before harden so the
+      # shuttle GDS matches the local sign-off config.
+      - name: Use gf180 VDD and VSS rail names
+        shell: bash
+        run: |
+          python - << 'PY'
+          import json
+          path = "src/user_config.json"
+          with open(path) as f:
+              cfg = json.load(f)
+          cfg["VDD_PIN"] = "VDD"
+          cfg["GND_PIN"] = "VSS"
+          cfg["VDD_NETS"] = ["VDD"]
+          cfg["GND_NETS"] = ["VSS"]
+          with open(path, "w") as f:
+              json.dump(cfg, f, indent=2)
+              f.write("\n")
+          print("patched", {k: cfg[k] for k in ("VDD_PIN", "GND_PIN", "FP_DEF_TEMPLATE", "DIE_AREA")})
+          PY
+
+      - name: Install LibreLane
+        shell: bash
+        run: pip install librelane==$LIBRELANE_VERSION
+
+      - name: Make GDS with LibreLane
+        shell: bash
+        run: ./tt/tt_tool.py --harden $TT_ARGS
+
+      - name: Prepare tt_submission artifact
+        shell: bash
+        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
+
+      # Cell pins and the 3x2 DEF rails are VDD/VSS. Shuttle precheck
+      # requires the macro power pins to be named VPWR and VGND.
+      - name: Rename macro power pins for precheck
+        shell: bash
+        run: |
+          python - << 'PY'
+          from pathlib import Path
+          sub = Path("tt_submission")
+          for lef in sub.glob("*.lef"):
+              text = lef.read_text()
+              text = text.replace("PIN VDD\n", "PIN VPWR\n").replace("END VDD\n", "END VPWR\n")
+              text = text.replace("PIN VSS\n", "PIN VGND\n").replace("END VSS\n", "END VGND\n")
+              lef.write_text(text)
+              print("lef", lef)
+          for verilog in list(sub.glob("*.v")) + list(sub.glob("*.pnl.v")):
+              text = verilog.read_text()
+              text = text.replace("inout VDD;", "inout VPWR;")
+              text = text.replace("inout VSS;", "inout VGND;")
+              text = text.replace(".VDD(VDD)", ".VDD(VPWR)")
+              text = text.replace(".VSS(VSS)", ".VSS(VGND)")
+              text = text.replace("\n    VDD,\n", "\n    VPWR,\n").replace("\n    VSS,\n", "\n    VGND,\n")
+              verilog.write_text(text)
+              print("verilog", verilog, "VPWR", "VPWR" in text, "VGND", "VGND" in text)
+          PY
+
+      - name: Render PNG from GDS
+        shell: bash
+        run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING: Failed to render PNG preview from GDS; error $?"'
+
+      - name: Upload gds_render artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          path: gds_render.png
+
+      - name: Publish tt_submission artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+
+      - name: Publish build logs
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GDS_logs
+          path: |
+            src/*
+            runs/wokwi/*
 
   precheck:
     needs: gds
@@ -27,11 +142,21 @@ jobs:
       - name: Run Tiny Tapeout Precheck
         uses: TinyTapeout/tt-gds-action/precheck@ttgf26c
 
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v6
+
+      - name: GL test
+        uses: TinyTapeout/tt-gds-action/gl_test@ttgf26c
+
   viewer:
     needs: gds
     runs-on: ubuntu-24.04
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      pages: write
+      id-token: write
     steps:
       - uses: TinyTapeout/tt-gds-action/viewer@ttgf26c

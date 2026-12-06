@@ -1,0 +1,6 @@
+# Bounded pin-observable proof (uio_oe included) to depth 40.
+# Cycle 0 is SAT step 1. seq 40 covers cycles 0..39.
+read_rtlil results/formal/pin_oe_miter.il
+hierarchy -top miter
+log SEQ40_OE
+sat -seq 40 -set-init-zero -timeout 1500 -verify -prove \trigger 1'b0
