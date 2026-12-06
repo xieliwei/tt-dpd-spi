@@ -17,6 +17,14 @@ MicroDPD 3x2 is ready to submit. Everything up to the "On the Tiny Tapeout site"
 
 The workflows in `.github/workflows` pin `TinyTapeout/tt-gds-action@ttgf26c` and build with `--pdk gf180mcuD`. `ttgf26c` is the shuttle-flow action tag used by CI; the fabrication process is `gf180mcuD`.
 
+## Rebuilding the datasheet PDF
+
+```
+python docs/build_datasheet.py
+```
+
+Requires `markdown-it-py` (`pip install markdown-it-py`) and Microsoft Edge (or Chromium on PATH).
+
 ## Before you submit
 
 Check that the GitHub Actions on `tt-submit-3x2` are green:
